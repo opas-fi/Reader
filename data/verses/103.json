@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1021,
+    "number": 1,
+    "key": "103:1",
+    "arabic": " وَٱلْعَصْرِ",
+    "translation": "By time,"
+  },
+  {
+    "id": 1022,
+    "number": 2,
+    "key": "103:2",
+    "arabic": "إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ",
+    "translation": "Indeed, mankind is in loss,"
+  },
+  {
+    "id": 1023,
+    "number": 3,
+    "key": "103:3",
+    "arabic": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+    "translation": "Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience."
+  }
+]

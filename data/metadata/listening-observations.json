@@ -1,0 +1,178 @@
+{
+  "observations": [
+    {
+      "reciter": 7,
+      "verse": "4:18",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": [
+        {
+          "status": "user-confirmed-correct",
+          "date": "2026-11-14",
+          "note": "User listened in timing reviewer and reported timing correct. Raw structural flag remains; no timestamp replacement requested."
+        }
+      ]
+    },
+    {
+      "reciter": 7,
+      "verse": "6:38",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": [
+        {
+          "status": "user-confirmed-correct",
+          "date": "2026-11-14",
+          "note": "User listened in timing reviewer and reported timing correct. Raw structural flag remains; no timestamp replacement requested."
+        }
+      ]
+    },
+    {
+      "reciter": 7,
+      "verse": "14:10",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": []
+    },
+    {
+      "reciter": 7,
+      "verse": "14:26",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": []
+    },
+    {
+      "reciter": 7,
+      "verse": "14:27",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": []
+    },
+    {
+      "reciter": 7,
+      "verse": "14:28",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": []
+    },
+    {
+      "reciter": 7,
+      "verse": "14:30",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": []
+    },
+    {
+      "reciter": 7,
+      "verse": "14:31",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": []
+    },
+    {
+      "reciter": 7,
+      "verse": "14:35",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": []
+    },
+    {
+      "reciter": 7,
+      "verse": "14:36",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": []
+    },
+    {
+      "reciter": 7,
+      "verse": "60:12",
+      "status": "needs-review",
+      "date": "2026-11-14",
+      "note": "User reports clip starts before the verse. Recording-specific zero-based word positions corrected and an indexed copy prepared; listening confirmation pending.",
+      "history": [],
+      "deferred": true
+    },
+    {
+      "reciter": 3,
+      "verse": "37:130",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": [
+        {
+          "status": "user-confirmed-correct",
+          "date": "2026-11-14",
+          "note": "User listened in timing reviewer and reported timing correct."
+        }
+      ]
+    },
+    {
+      "reciter": 7,
+      "verse": "37:130",
+      "status": "needs-review",
+      "date": "2026-11-14",
+      "note": "User reports improvement but the clip starts within the verse and includes the next verse; exact boundaries/context mode require clarification.",
+      "history": [
+        {
+          "status": "needs-review",
+          "date": "2026-11-14",
+          "note": "User reports timing remains incorrect. No verified replacement boundaries yet."
+        }
+      ],
+      "deferred": true
+    },
+    {
+      "reciter": 7,
+      "verse": "1:3",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": [
+        {
+          "status": "needs-review",
+          "date": "2026-11-14",
+          "note": "User reports sync discrepancy when seeking directly, while playback from the beginning is in sync. Investigate seek behavior before changing timestamps."
+        }
+      ]
+    },
+    {
+      "reciter": 7,
+      "verse": "1:4",
+      "status": "user-confirmed-correct",
+      "date": "2026-11-14",
+      "note": "User reviewed the full selected worklist and confirmed this passage correct. This is passage-level listening acceptance, not full-catalog sign-off.",
+      "history": [
+        {
+          "status": "needs-review",
+          "date": "2026-11-14",
+          "note": "User reports sync discrepancy when seeking directly, while playback from the beginning is in sync. Investigate seek behavior before changing timestamps."
+        }
+      ]
+    },
+    {
+      "reciter": 7,
+      "verse": "60:11",
+      "status": "needs-review",
+      "deferred": true,
+      "date": "2026-11-14",
+      "note": "User reports sync stops before the last words as playback approaches 60:12. Timing investigation deferred; automatic follow is temporarily suppressed for 60:11–12."
+    },
+    {
+      "reciter": 7,
+      "verse": "60:13",
+      "status": "needs-review",
+      "deferred": true,
+      "date": "2026-11-14",
+      "note": "User reports verse 13 selection plays verse 12, following oscillates between 12 and 13, and final verse has no word highlighting. Timestamp repair remains deferred."
+    }
+  ]
+}

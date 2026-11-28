@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1001,
+    "number": 1,
+    "key": "101:1",
+    "arabic": " ٱلْقَارِعَةُ",
+    "translation": "The Striking Calamity -"
+  },
+  {
+    "id": 1002,
+    "number": 2,
+    "key": "101:2",
+    "arabic": "مَا ٱلْقَارِعَةُ",
+    "translation": "What is the Striking Calamity?"
+  },
+  {
+    "id": 1003,
+    "number": 3,
+    "key": "101:3",
+    "arabic": "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ",
+    "translation": "And what can make you know what is the Striking Calamity?"
+  },
+  {
+    "id": 1004,
+    "number": 4,
+    "key": "101:4",
+    "arabic": "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ",
+    "translation": "It is the Day when people will be like moths, dispersed,"
+  },
+  {
+    "id": 1005,
+    "number": 5,
+    "key": "101:5",
+    "arabic": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ",
+    "translation": "And the mountains will be like wool, fluffed up."
+  },
+  {
+    "id": 1006,
+    "number": 6,
+    "key": "101:6",
+    "arabic": "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+    "translation": "Then as for one whose scales are heavy [with good deeds],"
+  },
+  {
+    "id": 1007,
+    "number": 7,
+    "key": "101:7",
+    "arabic": "فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ",
+    "translation": "He will be in a pleasant life."
+  },
+  {
+    "id": 1008,
+    "number": 8,
+    "key": "101:8",
+    "arabic": "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ",
+    "translation": "But as for one whose scales are light,"
+  },
+  {
+    "id": 1009,
+    "number": 9,
+    "key": "101:9",
+    "arabic": "فَأُمُّهُۥ هَاوِيَةٌ",
+    "translation": "His refuge will be an abyss."
+  },
+  {
+    "id": 1010,
+    "number": 10,
+    "key": "101:10",
+    "arabic": "وَمَآ أَدْرَىٰكَ مَا هِيَهْ",
+    "translation": "And what can make you know what that is?"
+  },
+  {
+    "id": 1011,
+    "number": 11,
+    "key": "101:11",
+    "arabic": "نَارٌ حَامِيَةٌۢ",
+    "translation": "It is a Fire, intensely hot."
+  }
+]

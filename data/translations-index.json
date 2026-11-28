@@ -1,0 +1,1010 @@
+[
+  {
+    "id": 85,
+    "name": "M.A.S. Abdel Haleem",
+    "authorName": "Abdul Haleem",
+    "languageName": "english",
+    "languageId": 0,
+    "slug": "en-haleem"
+  },
+  {
+    "id": 149,
+    "name": "Fadel Soliman, Bridges’ translation",
+    "authorName": "Fadel Soliman",
+    "languageName": "english",
+    "languageId": 0,
+    "slug": "bridges-translation"
+  },
+  {
+    "id": 84,
+    "name": "T. Usmani",
+    "authorName": "Mufti Taqi Usmani",
+    "languageName": "english",
+    "languageId": 0,
+    "slug": "en-taqi-usmani"
+  },
+  {
+    "id": 95,
+    "name": "A. Maududi (Tafhim commentary)",
+    "authorName": "Sayyid Abul Ala Maududi",
+    "languageName": "english",
+    "languageId": 0,
+    "slug": "en-al-maududi"
+  },
+  {
+    "id": 78,
+    "name": "Ministry of Awqaf, Egypt",
+    "authorName": "Ministry of Awqaf, Egypt",
+    "languageName": "russian",
+    "languageId": 0,
+    "slug": "ru-ministry-of-awqaf"
+  },
+  {
+    "id": 19,
+    "name": "M. Pickthall",
+    "authorName": "Mohammed Marmaduke William Pickthall",
+    "languageName": "english",
+    "languageId": 0,
+    "slug": "quran.en.pickthall"
+  },
+  {
+    "id": 79,
+    "name": "Abu Adel",
+    "authorName": "Abu Adel",
+    "languageName": "russian",
+    "languageId": 0,
+    "slug": "ru-abu-adel"
+  },
+  {
+    "id": 80,
+    "name": "Muhammad Karakunnu and Vanidas Elayavoor",
+    "authorName": "Muhammad Karakunnu and Vanidas Elayavoor",
+    "languageName": "malayalam",
+    "languageId": 0,
+    "slug": "ml-karakunnu"
+  },
+  {
+    "id": 81,
+    "name": "Burhan Muhammad-Amin",
+    "authorName": "Burhan Muhammad-Amin",
+    "languageName": "kurdish",
+    "languageId": 0,
+    "slug": "ku-burhan-muhammad"
+  },
+  {
+    "id": 83,
+    "name": "Sheikh Isa Garcia",
+    "authorName": "Sheikh Isa Garcia",
+    "languageName": "spanish",
+    "languageId": 0,
+    "slug": "es-isa-garcia"
+  },
+  {
+    "id": 86,
+    "name": "Office of the president of Maldives",
+    "authorName": "Office of the president of Maldives",
+    "languageName": "divehi, dhivehi, maldivian",
+    "languageId": 0,
+    "slug": "dv-unknow"
+  },
+  {
+    "id": 76,
+    "name": "Muhammad Saleh",
+    "authorName": "Muhammad Saleh",
+    "languageName": "uighur, uyghur",
+    "languageId": 0,
+    "slug": "ug-saleh"
+  },
+  {
+    "id": 75,
+    "name": "Alikhan Musayev",
+    "authorName": "Alikhan Musayev",
+    "languageName": "azeri",
+    "languageId": 0,
+    "slug": "az-alikhan"
+  },
+  {
+    "id": 22,
+    "name": "A. Yusuf Ali",
+    "authorName": "Abdullah Yusuf Ali",
+    "languageName": "english",
+    "languageId": 0,
+    "slug": "quran.en.yusufali"
+  },
+  {
+    "id": 20,
+    "name": "Saheeh International",
+    "authorName": "Saheeh International",
+    "languageName": "english",
+    "languageId": 0,
+    "slug": "en-sahih-international"
+  },
+  {
+    "id": 203,
+    "name": "Al-Hilali & Khan",
+    "authorName": "Muhammad Taqi-ud-Din al-Hilali & Muhammad Muhsin Khan",
+    "languageName": "english",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 234,
+    "name": "Fatah Muhammad Jalandhari",
+    "authorName": "Fatah Muhammad Jalandhari",
+    "languageName": "urdu",
+    "languageId": 0,
+    "slug": "ur-fatah-muhammad-jalandhari"
+  },
+  {
+    "id": 57,
+    "name": "Transliteration",
+    "authorName": "Transliteration",
+    "languageName": "english",
+    "languageId": 0,
+    "slug": "transliteration"
+  },
+  {
+    "id": 54,
+    "name": "Maulana Muhammad Junagarhi",
+    "authorName": "Maulana Muhammad Junagarhi",
+    "languageName": "urdu",
+    "languageId": 0,
+    "slug": "ur-junagarri"
+  },
+  {
+    "id": 156,
+    "name": "Fe Zilal al-Qur'an",
+    "authorName": "Sayyid Ibrahim Qutb",
+    "languageName": "urdu",
+    "languageId": 0,
+    "slug": "urdu-sayyid-qatab"
+  },
+  {
+    "id": 151,
+    "name": "Shaykh al-Hind Mahmud al-Hasan(with Tafsir E Usmani)",
+    "authorName": "Shaykh al-Hind Mahmud al-Hasan",
+    "languageName": "urdu",
+    "languageId": 0,
+    "slug": "tafsir-e-usmani"
+  },
+  {
+    "id": 158,
+    "name": "Bayan-ul-Quran",
+    "authorName": "Dr. Israr Ahmad",
+    "languageName": "urdu",
+    "languageId": 0,
+    "slug": "bayan-ul-quran"
+  },
+  {
+    "id": 97,
+    "name": "Tafheem e Qur'an - Syed Abu Ali Maududi",
+    "authorName": "Syed Abu Ali Maududi",
+    "languageName": "urdu",
+    "languageId": 0,
+    "slug": "ur-al-maududi"
+  },
+  {
+    "id": 136,
+    "name": "Montada Islamic Foundation",
+    "authorName": "Montada Islamic Foundation",
+    "languageName": "french",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 135,
+    "name": "IslamHouse.com",
+    "authorName": "IslamHouse.com",
+    "languageName": "persian",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 139,
+    "name": "Khawaja Mirof & Khawaja Mir",
+    "authorName": "Khawaja Mirof & Khawaja Mir",
+    "languageName": "tajik",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 35,
+    "name": "Ryoichi Mita",
+    "authorName": "Ryoichi Mita",
+    "languageName": "japanese",
+    "languageId": 0,
+    "slug": "ja-ryoichi-mita"
+  },
+  {
+    "id": 134,
+    "name": "King Fahad Quran Complex",
+    "authorName": "King Fahad Quran Complex",
+    "languageName": "indonesian",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 153,
+    "name": "Hamza Roberto Piccardo",
+    "authorName": "Hamza Roberto Piccardo",
+    "languageName": "italian",
+    "languageId": 0,
+    "slug": "hamza-roberto-piccardo"
+  },
+  {
+    "id": 161,
+    "name": "Taisirul Quran",
+    "authorName": "Tawheed Publication",
+    "languageName": "bengali",
+    "languageId": 0,
+    "slug": "bn-taisirul-quran"
+  },
+  {
+    "id": 163,
+    "name": "Sheikh Mujibur Rahman",
+    "authorName": "Darussalaam Publication",
+    "languageName": "bengali",
+    "languageId": 0,
+    "slug": "bn-sheikh-mujibur-rahman"
+  },
+  {
+    "id": 162,
+    "name": "Rawai Al-bayan",
+    "authorName": "Bayaan Foundation",
+    "languageName": "bengali",
+    "languageId": 0,
+    "slug": "bn-rawai-al-bayan"
+  },
+  {
+    "id": 210,
+    "name": "Dar Al-Salam Center",
+    "authorName": "Dar Al-Salam Center",
+    "languageName": "turkish",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 211,
+    "name": "Dar Al-Salam Center",
+    "authorName": "Dar Al-Salam Center",
+    "languageName": "tagalog",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 217,
+    "name": "Dr. Mikhailo Yaqubovic",
+    "authorName": "Dr. Mikhailo Yaqubovic",
+    "languageName": "ukrainian",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 229,
+    "name": "Sheikh Omar Sharif bin Abdul Salam",
+    "authorName": "Sheikh Omar Sharif bin Abdul Salam",
+    "languageName": "tamil",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 55,
+    "name": "Muhammad Sodiq Muhammad Yusuf (Latin) ",
+    "authorName": "Muhammad Sodiq Muhammad Yusuf",
+    "languageName": "uzbek",
+    "languageId": 0,
+    "slug": "quran.uz.sodik"
+  },
+  {
+    "id": 143,
+    "name": "Muhammad Saleh Bamoki",
+    "authorName": "Muhammad Saleh Bamoki",
+    "languageName": "kurdish",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 141,
+    "name": "The Sabiq Company",
+    "authorName": "The Sabiq company",
+    "languageName": "indonesian",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 140,
+    "name": "Montada Islamic Foundation",
+    "authorName": "Montada Islamic Foundation",
+    "languageName": "spanish",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 214,
+    "name": "Dar Al-Salam Center",
+    "authorName": "Dar Al-Salam Center",
+    "languageName": "bosnian",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 227,
+    "name": "Maulana Abder-Rahim ibn Muhammad",
+    "authorName": "Maulana Abder-Rahim ibn Muhammad",
+    "languageName": "telugu",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 226,
+    "name": "Muhammad Shafi’i Ansari",
+    "authorName": "Muhammad Shafi’i Ansari",
+    "languageName": "marathi",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 233,
+    "name": "Dar Al-Salam Center",
+    "authorName": "Dar Al-Salam Center",
+    "languageName": "hebrew",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 225,
+    "name": "Rabila Al-Umry",
+    "authorName": "Rabila Al-Umry",
+    "languageName": "gujarati",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 224,
+    "name": "Abdul-Hamid Haidar & Kanhi Muhammad",
+    "authorName": "Abdul-Hamid Haidar & Kanhi Muhammad",
+    "languageName": "malayalam",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 232,
+    "name": "African Development Foundation",
+    "authorName": "African Development Foundation",
+    "languageName": "ganda",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 235,
+    "name": "Malak Faris Abdalsalaam",
+    "authorName": "Malak Faris Abdalsalaam",
+    "languageName": "dutch",
+    "languageId": 0,
+    "slug": "nl-abdalsalaam"
+  },
+  {
+    "id": 231,
+    "name": "Dr. Abdullah Muhammad Abu Bakr and Sheikh Nasir Khamis",
+    "authorName": "Dr. Abdullah Muhammad Abu Bakr and Sheikh Nasir Khamis",
+    "languageName": "swahili",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 230,
+    "name": "Society of Institutes and Universities",
+    "authorName": "Society of Institutes and Universities",
+    "languageName": "thai",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 223,
+    "name": "Pioneers of Translation Center",
+    "authorName": "Pioneers of Translation Center",
+    "languageName": "tajik",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 222,
+    "name": "Khalifa Altay",
+    "authorName": "Khalifa Altay",
+    "languageName": "kazakh",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 220,
+    "name": "Ruwwad Center",
+    "authorName": "Translation Pioneers Center",
+    "languageName": "vietnamese",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 144,
+    "name": "Sofian S. Siregar",
+    "authorName": "Sofian S. Siregar",
+    "languageName": "Dutch",
+    "languageId": 0,
+    "slug": "nl_sofian_s._siregar"
+  },
+  {
+    "id": 88,
+    "name": "Hasan Efendi Nahi",
+    "authorName": "Hasan Efendi Nahi",
+    "languageName": "albanian",
+    "languageId": 0,
+    "slug": "al-hasan-efendi"
+  },
+  {
+    "id": 87,
+    "name": "Sadiq and Sani",
+    "authorName": "Sadiq and Sani",
+    "languageName": "amharic",
+    "languageId": 0,
+    "slug": "am-sadiq"
+  },
+  {
+    "id": 50,
+    "name": "Jan Trust Foundation",
+    "authorName": "Jan Trust Foundation",
+    "languageName": "tamil",
+    "languageId": 0,
+    "slug": "ta-jan-trust"
+  },
+  {
+    "id": 49,
+    "name": "Ali Muhsin Al-Barwani",
+    "authorName": "Ali Muhsin Al-Barwani",
+    "languageName": "swahili",
+    "languageId": 0,
+    "slug": "sw-ali-muhsin"
+  },
+  {
+    "id": 48,
+    "name": "Knut Bernström",
+    "authorName": "Knut Bernström",
+    "languageName": "swedish",
+    "languageId": 0,
+    "slug": "sv-knut"
+  },
+  {
+    "id": 128,
+    "name": "Cambodian Muslim Community Development",
+    "authorName": "Cambodian Muslim Community Development",
+    "languageName": "central khmer",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 45,
+    "name": "Russian Translation ( Elmir Kuliev )",
+    "authorName": "Elmir Kuliev",
+    "languageName": "russian",
+    "languageId": 0,
+    "slug": "quran.ru.kuliev"
+  },
+  {
+    "id": 77,
+    "name": "Turkish Translation(Diyanet)",
+    "authorName": "Diyanet Isleri",
+    "languageName": "turkish",
+    "languageId": 0,
+    "slug": "quran.tr.diyanet"
+  },
+  {
+    "id": 39,
+    "name": "Abdullah Muhammad Basmeih",
+    "authorName": "Abdullah Muhammad Basmeih",
+    "languageName": "malay",
+    "languageId": 0,
+    "slug": "ms-abdullah"
+  },
+  {
+    "id": 36,
+    "name": "Korean",
+    "authorName": "Korean",
+    "languageName": "korean",
+    "languageId": 0,
+    "slug": "ko-unknown"
+  },
+  {
+    "id": 30,
+    "name": "Finnish",
+    "authorName": "Finnish",
+    "languageName": "finnish",
+    "languageId": 0,
+    "slug": "fi-unknown"
+  },
+  {
+    "id": 26,
+    "name": "Czech",
+    "authorName": "Czech",
+    "languageName": "czech",
+    "languageId": 0,
+    "slug": "cs-unknown"
+  },
+  {
+    "id": 103,
+    "name": "Helmi Nasr",
+    "authorName": "Helmi Nasr",
+    "languageName": "portuguese",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 74,
+    "name": "Tajik",
+    "authorName": "AbdolMohammad Ayati",
+    "languageName": "tajik",
+    "languageId": 0,
+    "slug": "tg-ayati"
+  },
+  {
+    "id": 23,
+    "name": "Azerbaijani",
+    "authorName": "Azerbaijani",
+    "languageName": "azeri",
+    "languageId": 0,
+    "slug": "az-unknown"
+  },
+  {
+    "id": 101,
+    "name": "Alauddin Mansour",
+    "authorName": "Alauddin Mansour",
+    "languageName": "uzbek",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 53,
+    "name": "Tatar",
+    "authorName": "Tatar",
+    "languageName": "tatar",
+    "languageId": 0,
+    "slug": "tt-unknow"
+  },
+  {
+    "id": 47,
+    "name": "Albanian",
+    "authorName": "Albanian",
+    "languageName": "albanian",
+    "languageId": 0,
+    "slug": "sq-unknown"
+  },
+  {
+    "id": 44,
+    "name": "Grigore",
+    "authorName": "George Grigore",
+    "languageName": "Romanian",
+    "languageId": 0,
+    "slug": "ro-grigore"
+  },
+  {
+    "id": 42,
+    "name": "Józef Bielawski",
+    "authorName": "Józef Bielawski",
+    "languageName": "polish",
+    "languageId": 0,
+    "slug": "pl-jozef-bielawski"
+  },
+  {
+    "id": 41,
+    "name": "Norwegian",
+    "authorName": "Norwegian",
+    "languageName": "norwegian",
+    "languageId": 0,
+    "slug": "no-unknown"
+  },
+  {
+    "id": 237,
+    "name": "Tzvetan Theophanov",
+    "authorName": "Tzvetan Theophanov",
+    "languageName": "Bulgarian",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 106,
+    "name": "Magomed Magomedov",
+    "authorName": "Magomed Magomedov",
+    "languageName": "chechen",
+    "languageId": 0,
+    "slug": "chechen-translation"
+  },
+  {
+    "id": 236,
+    "name": "Ramdane At Mansour",
+    "authorName": "Ramdane At Mansour",
+    "languageName": "Amazigh",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 238,
+    "name": "Taj Mehmood Amroti",
+    "authorName": "Taj Mehmood Amroti",
+    "languageName": "Sindhi",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 125,
+    "name": "Shaykh Abu Rahimah Mikael Aykyuni",
+    "authorName": "Shaykh Abu Rahimah Mikael Aykyuni",
+    "languageName": "yoruba",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 124,
+    "name": "Muslim Shahin",
+    "authorName": "Muslim Shahin",
+    "languageName": "turkish",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 46,
+    "name": "Mahmud Muhammad Abduh",
+    "authorName": "Mahmud Muhammad Abduh",
+    "languageName": "somali",
+    "languageId": 0,
+    "slug": "so-mahmud-abduh"
+  },
+  {
+    "id": 113,
+    "name": "Khalifah Altai",
+    "authorName": "Khalifah Altai",
+    "languageName": "kazakh",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 112,
+    "name": "Shaban Britch",
+    "authorName": "Shaban Britch",
+    "languageName": "turkish",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 38,
+    "name": "Maranao",
+    "authorName": "Maranao",
+    "languageName": "maranao",
+    "languageId": 0,
+    "slug": "mrn-unknown"
+  },
+  {
+    "id": 89,
+    "name": "Albanian Translation",
+    "authorName": "Sherif Ahmeti\t",
+    "languageName": "albanian",
+    "languageId": 0,
+    "slug": "quran.al.ahmeti"
+  },
+  {
+    "id": 56,
+    "name": "Chinese Translation (Simplified) - Ma Jain",
+    "authorName": "Ma Jian",
+    "languageName": "chinese",
+    "languageId": 0,
+    "slug": "quran.zh.ma.jain"
+  },
+  {
+    "id": 32,
+    "name": "Hausa Translation(Abubakar Gumi)",
+    "authorName": "Abubakar Mahmoud Gumi",
+    "languageName": "hausa",
+    "languageId": 0,
+    "slug": "quran.ha.abubakar"
+  },
+  {
+    "id": 108,
+    "name": "Ahl Al-Hadith Central Society of Nepal",
+    "authorName": "Ahl Al-Hadith Central Society of Nepal",
+    "languageName": "nepali",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 37,
+    "name": "Malayalam Translation(Abdul Hameed and Kunhi)",
+    "authorName": "Cheriyamundam Abdul Hameed and Kunhi Mohammed Parappoor",
+    "languageName": "malayalam",
+    "languageId": 0,
+    "slug": "quran.ml.abdul.hameed"
+  },
+  {
+    "id": 43,
+    "name": "Portuguese Translation( Samir )",
+    "authorName": "Samir El-Hayek",
+    "languageName": "portuguese",
+    "languageId": 0,
+    "slug": "quran,pt.samir"
+  },
+  {
+    "id": 51,
+    "name": "Thai Translatio (King Fahad Quran Complex)",
+    "authorName": "King Fahad Quran Complex",
+    "languageName": "thai",
+    "languageId": 0,
+    "slug": "quran.th.quran.complex"
+  },
+  {
+    "id": 111,
+    "name": "Ghali Apapur Apaghuna",
+    "authorName": "Ghali Apapur Apaghuna",
+    "languageName": "oromo",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 115,
+    "name": "Abubakar Mahmood Jummi",
+    "authorName": "Abubakar Mahmood Jummi",
+    "languageName": "hausa",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 31,
+    "name": "Muhammad Hamidullah",
+    "authorName": "Muhammad Hamidullah",
+    "languageName": "french",
+    "languageId": 0,
+    "slug": "quran.fr.hamidullah"
+  },
+  {
+    "id": 29,
+    "name": "Hussein Taji Kal Dari",
+    "authorName": "Hussein Taji Kal Dari",
+    "languageName": "persian",
+    "languageId": 0,
+    "slug": "fr-hussein-taji"
+  },
+  {
+    "id": 208,
+    "name": "Abu Reda Muhammad ibn Ahmad",
+    "authorName": "Abu Reda Muhammad ibn Ahmad",
+    "languageName": "german",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 209,
+    "name": "Othman al-Sharif",
+    "authorName": "Othman al-Sharif",
+    "languageName": "italian",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 133,
+    "name": "Abdul Hameed Baqavi",
+    "authorName": "Abdul Hameed Baqavi",
+    "languageName": "tamil",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 25,
+    "name": "Muhamed Mehanović",
+    "authorName": "Muhamed Mehanović",
+    "languageName": "bosnian",
+    "languageId": 0,
+    "slug": "bs-unknown"
+  },
+  {
+    "id": 221,
+    "name": "Hasan Abdul-Karim",
+    "authorName": "Hasan Abdul-Karim",
+    "languageName": "vietnamese",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 219,
+    "name": "Hamed Choi",
+    "authorName": "Hamed Choi",
+    "languageName": "korean",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 52,
+    "name": "Elmalili Hamdi Yazir",
+    "authorName": "Elmalili Hamdi Yazir\t",
+    "languageName": "turkish",
+    "languageId": 0,
+    "slug": "tr-hamdi"
+  },
+  {
+    "id": 213,
+    "name": "Dr. Abu Bakr Muhammad Zakaria",
+    "authorName": "Dr. Abu Bakr Muhammad Zakaria",
+    "languageName": "bengali",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 199,
+    "name": "Noor International Center",
+    "authorName": "Noor International Center",
+    "languageName": "spanish",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 218,
+    "name": "Saeed Sato",
+    "authorName": "Saeed Sato",
+    "languageName": "japanese",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 228,
+    "name": "Ruwwad Center",
+    "authorName": "Translation Pioneers Center",
+    "languageName": "sinhala, sinhalese",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 126,
+    "name": "Besim Korkut",
+    "authorName": "Besim Korkut",
+    "languageName": "bosnian",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 122,
+    "name": "Maulana Azizul Haque al-Umari",
+    "authorName": "Maulana Azizul Haque al-Umari",
+    "languageName": "hindi",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 120,
+    "name": "Shaykh Rafeequl Islam Habibur-Rahman",
+    "authorName": "Shaykh Rafeequl Islam Habibur-Rahman",
+    "languageName": "assamese",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 127,
+    "name": "Muhammad Sodik Muhammad Yusuf",
+    "authorName": "Muhammad Sodik Muhammad Yusuf",
+    "languageName": "uzbek",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 118,
+    "name": "Zakaria Abulsalam",
+    "authorName": "Zakaria Abulsalam",
+    "languageName": "pashto",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 109,
+    "name": "Muhammad Makin",
+    "authorName": "Muhammad Makin",
+    "languageName": "chinese",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 27,
+    "name": "Frank Bubenheim and Nadeem",
+    "authorName": "Frank Bubenheim and Nadeem",
+    "languageName": "german",
+    "languageId": 0,
+    "slug": "de-bubenheim"
+  },
+  {
+    "id": 33,
+    "name": "Indonesian Islamic Affairs Ministry",
+    "authorName": "Unknown",
+    "languageName": "indonesian",
+    "languageId": 0,
+    "slug": "quran.id"
+  },
+  {
+    "id": 831,
+    "name": "Abul Ala Maududi(Roman Urdu)",
+    "authorName": "Abul Ala Maududi",
+    "languageName": "urdu",
+    "languageId": 0,
+    "slug": "maududi-roman-urdu"
+  },
+  {
+    "id": 819,
+    "name": "Maulana Wahiduddin Khan",
+    "authorName": "Maulana Wahiduddin Khan",
+    "languageName": "urdu",
+    "languageId": 0,
+    "slug": "maulana-wahid-uddin-khan-urdu"
+  },
+  {
+    "id": 771,
+    "name": "Kannada Translation",
+    "authorName": "Kannada Translation",
+    "languageName": "kannada",
+    "languageId": 0,
+    "slug": "kannada-quran"
+  },
+  {
+    "id": 785,
+    "name": "Mawlawi Muhammad Anwar Badkhashani",
+    "authorName": "Mawlawi Muhammad Anwar Badkhashani",
+    "languageName": "dari",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 840,
+    "name": "Abu Bakr Ibrahim Ali (Bakurube)",
+    "authorName": "Abu Bakr Ibrahim Ali",
+    "languageName": "divehi",
+    "languageId": 0,
+    "slug": "ml-shaikh-aboobakr-ibrahim-ali"
+  },
+  {
+    "id": 795,
+    "name": "Suliman Kanti",
+    "authorName": "Suliman Kanti",
+    "languageName": "bambara",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 779,
+    "name": "Rashid Maash",
+    "authorName": "Rashid Maash",
+    "languageName": "french",
+    "languageId": 0,
+    "slug": "fr-rashid-maash"
+  },
+  {
+    "id": 782,
+    "name": "Islamic and Cultural League",
+    "authorName": "Islamic and Cultural League",
+    "languageName": "romanian",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 796,
+    "name": "Baba Mamady Jani",
+    "authorName": "Baba Mamady Jani",
+    "languageName": "bambara",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 798,
+    "name": "Abdul Hamid Silika",
+    "authorName": "Abdul Hamid Silika",
+    "languageName": "yau,yuw",
+    "languageId": 0,
+    "slug": ""
+  },
+  {
+    "id": 774,
+    "name": "The Rwanda Muslims Association team",
+    "authorName": "The Rwanda Muslims Association team",
+    "languageName": "kinyarwanda",
+    "languageId": 0,
+    "slug": ""
+  }
+]

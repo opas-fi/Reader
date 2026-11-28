@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1081,
+    "number": 1,
+    "key": "109:1",
+    "arabic": " قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ",
+    "translation": "Say, \"O disbelievers,"
+  },
+  {
+    "id": 1082,
+    "number": 2,
+    "key": "109:2",
+    "arabic": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+    "translation": "I do not worship what you worship."
+  },
+  {
+    "id": 1083,
+    "number": 3,
+    "key": "109:3",
+    "arabic": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+    "translation": "Nor are you worshippers of what I worship."
+  },
+  {
+    "id": 1084,
+    "number": 4,
+    "key": "109:4",
+    "arabic": "وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ",
+    "translation": "Nor will I be a worshipper of what you worship."
+  },
+  {
+    "id": 1085,
+    "number": 5,
+    "key": "109:5",
+    "arabic": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+    "translation": "Nor will you be worshippers of what I worship."
+  },
+  {
+    "id": 1086,
+    "number": 6,
+    "key": "109:6",
+    "arabic": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+    "translation": "For you is your religion, and for me is my religion.\""
+  }
+]
