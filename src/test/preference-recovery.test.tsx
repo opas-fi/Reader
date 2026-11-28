@@ -1,0 +1,58 @@
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import App from '../App';
+import {setLanguage} from '../i18n';
+import {installAyahMedia} from './ayah-test-fixtures';
+import {getPreference,setPreference} from '../utils/preferences';
+const keys=['lang','theme','bgPreset','colorPalette','reciterId','fontLevel','showArabic','showTrans','reflectionLang','reflectionPreferredLang','activeTranslations','audioVolume','audioPreviousVolume','lastChapterId'];
+beforeEach(()=>{
+ localStorage.clear();setLanguage('en');window.location.hash='#/chapter/112';
+ vi.stubGlobal('matchMedia',vi.fn(()=>({matches:false,addEventListener(){},removeEventListener(){}})));
+ vi.stubGlobal('ResizeObserver',class{observe(){}disconnect(){}});
+ vi.spyOn(window,'scrollTo').mockImplementation(()=>{});vi.spyOn(window,'scrollBy').mockImplementation(()=>{});Element.prototype.scrollIntoView=vi.fn();
+});
+afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();for(const key of keys)setPreference(key,'');localStorage.clear();keys.forEach(getPreference);});
+it.each(['read','write'])('storage %s denial does not prevent reading, preference changes or navigation',async(operation)=>{
+ const media=installAyahMedia();
+ vi.spyOn(Storage.prototype,operation==='read'?'getItem':'setItem').mockImplementation(()=>{throw new DOMException('Private storage failure',operation==='read'?'SecurityError':'QuotaExceededError');});
+ const {container}=render(<App/>);await waitFor(()=>expect(container.querySelectorAll('.verse-item')).toHaveLength(4));
+ expect(container.textContent).not.toContain('Private storage failure');
+ fireEvent.click(screen.getByRole('button',{name:'Reciter'}));
+ fireEvent.change(screen.getByRole('combobox',{name:'Reciter'}),{target:{value:'3'}});
+ await waitFor(()=>expect(container.querySelector('.bp-btn-main')?.hasAttribute('disabled')).toBe(false));
+ fireEvent.click(container.querySelector('.bp-btn-main')!);await waitFor(()=>expect(container.querySelector('audio')?.getAttribute('src')).toContain('001001.mp3'));
+ expect(container.querySelector('.rbar-choice strong')?.textContent).toContain('Sudais');
+ fireEvent.click(screen.getByRole('button',{name:'Volume'}));fireEvent.change(screen.getByRole('slider'),{target:{value:'35'}});
+ expect(container.querySelector('audio')?.volume).toBe(.35);
+ fireEvent.click(container.querySelector('.rbar-back')!);await waitFor(()=>expect(container.querySelectorAll('.chapter-card')).toHaveLength(114));
+ fireEvent.change(screen.getByRole('combobox',{name:'Colour palette'}),{target:{value:'legacy'}});
+ expect(document.documentElement.dataset.palette).toBe('legacy');
+ fireEvent.click(container.querySelector('.chapter-card[href="#/chapter/112"]')!);await waitFor(()=>expect(container.querySelectorAll('.verse-item')).toHaveLength(4));
+ expect(document.documentElement.dataset.palette).toBe('legacy');expect(container.querySelector('audio')?.volume).toBe(.35);
+ expect(media.fetcher).toHaveBeenCalled();
+});
+it('invalid saved reader settings use valid defaults instead of empty selectors or unreadable text',async()=>{
+ for(const [key,value]of Object.entries({theme:'broken',bgPreset:'broken',colorPalette:'broken',reciterId:'999',fontLevel:'Infinity',audioVolume:'NaN',audioPreviousVolume:'0',activeTranslations:'["sv"]',reflectionLang:'broken',lastChapterId:'999'}))localStorage.setItem(key,value);
+ installAyahMedia();const {container}=render(<App/>);await waitFor(()=>expect(container.querySelectorAll('.verse-item')).toHaveLength(4));
+ expect(document.documentElement.style.getPropertyValue('--arabic-font-size')).toBe('1.8rem');expect(document.documentElement.dataset.palette).toBe('current');expect(document.documentElement.hasAttribute('data-theme')).toBe(false);expect(document.documentElement.hasAttribute('data-bg')).toBe(false);
+ expect(container.querySelector('audio')?.volume).toBe(1);expect(container.querySelector('.verse-reflection-row')).toBeNull();
+ fireEvent.click(screen.getByRole('button',{name:'Reciter'}));expect((screen.getByRole('combobox',{name:'Reciter'}) as HTMLSelectElement).value).toBe('7');
+ fireEvent.click(screen.getByRole('button',{name:'Translation'}));expect(container.querySelector<HTMLSelectElement>('[data-translation="primary"]')?.value).toBe('fi');
+});
+it.each(['read','write','getter'])('mobile reciter selection closes settings and retains the choice when storage %s is denied',async(operation)=>{
+ installAyahMedia();
+ const denied=()=>{throw new DOMException('Private storage failure',operation==='write'?'QuotaExceededError':'SecurityError');};
+ if(operation==='getter')vi.spyOn(window,'localStorage','get').mockImplementation(denied);
+ else vi.spyOn(Storage.prototype,operation==='read'?'getItem':'setItem').mockImplementation(denied);
+ const {container}=render(<App/>);await waitFor(()=>expect(container.querySelectorAll('.verse-item')).toHaveLength(4));
+ fireEvent.click(screen.getByRole('button',{name:'Reader settings'}));
+ expect(screen.getByRole('dialog',{name:'Reader settings'})).not.toBeNull();
+ const select=screen.getByRole('combobox',{name:'Reciter'}) as HTMLSelectElement;expect(select.value).toBe('7');
+ fireEvent.change(select,{target:{value:'3'}});expect(screen.queryByRole('dialog',{name:'Reader settings'})).toBeNull();
+ await waitFor(()=>expect(container.querySelector('.bp-btn-main')?.hasAttribute('disabled')).toBe(false));
+ fireEvent.click(container.querySelector('.bp-btn-main')!);
+ await waitFor(()=>expect(container.querySelector('audio')?.getAttribute('src')).toContain('/3/001001.mp3'));
+ fireEvent.click(screen.getByRole('button',{name:'Reader settings'}));expect((screen.getByRole('combobox',{name:'Reciter'}) as HTMLSelectElement).value).toBe('3');
+ fireEvent.click(screen.getByRole('button',{name:'Close'}));expect(screen.queryByRole('dialog',{name:'Reader settings'})).toBeNull();
+ expect(container.querySelector('.reader-recovery')).toBeNull();expect(container.textContent).not.toContain('Private storage failure');
+});

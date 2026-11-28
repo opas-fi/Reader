@@ -1,0 +1,20 @@
+{
+  "archiveManifestSha256": "b2d7a9d98887bf3f7313d7b7f2ece637c1dc3b0cee6c6f556a7eed29b9ee5421",
+  "files": [
+    {
+      "path": "3/37.json",
+      "sha256": "53739da831d7ae504a09f589c3a2779598ccf4a48ccdf3e0efa57cf28b126ea9",
+      "bytes": 64478
+    },
+    {
+      "path": "7/37.json",
+      "sha256": "6f784526f8ecca78dddf561ea560410b44b57732be1ab1c47d8d1aad1147d2e7",
+      "bytes": 65442
+    },
+    {
+      "path": "7/60.json",
+      "sha256": "1078cbbf2dc348fcf61ef62e74d4744f1954dc9de5b181d54d6b8c3b176b44ca",
+      "bytes": 21919
+    }
+  ]
+}

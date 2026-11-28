@@ -1,0 +1,5 @@
+import {test,expect} from '@playwright/test';
+for(const language of ['en','fi','ar'])test('Chapter header preserves the selected Surah name on the desktop rail ('+language+')',async({page})=>{
+ await page.addInitScript(language=>{localStorage.clear();localStorage.setItem('lang',language);},language);await page.goto('/#/chapter/1');await expect(page.locator('.verse-item')).toHaveCount(7);
+ for(const width of [1025,1280,1920]){await page.setViewportSize({width,height:900});const field=page.locator('.rbar-surah-select');await expect(field).toBeVisible();const fit=await field.evaluate(element=>{const select=element as HTMLSelectElement,style=getComputedStyle(select),canvas=document.createElement('canvas'),context=canvas.getContext('2d')!;context.font=style.font;return {needed:context.measureText(select.selectedOptions[0].text).width+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)+parseFloat(style.borderLeftWidth)+parseFloat(style.borderRightWidth),actual:select.getBoundingClientRect().width};});expect(fit.actual).toBeGreaterThanOrEqual(fit.needed);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);}
+});

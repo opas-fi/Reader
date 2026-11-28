@@ -1,0 +1,32 @@
+{
+  "issues": [
+    {
+      "reciter": 7,
+      "verse": "37:130",
+      "status": "deferred",
+      "suppressAutoFollow": false,
+      "reason": "User reports residual clip/timing mismatch after indexed audio preparation. Timestamp investigation explicitly deferred."
+    },
+    {
+      "reciter": 7,
+      "verse": "60:11",
+      "status": "deferred",
+      "suppressAutoFollow": true,
+      "reason": "User reports highlighting leaves the last words early. Source intervals overlap 60:12; follow disabled temporarily to prevent oscillation."
+    },
+    {
+      "reciter": 7,
+      "verse": "60:12",
+      "status": "deferred",
+      "suppressAutoFollow": true,
+      "reason": "User reports timing mismatch and vertical shaking. Source begins 5.57 s before 60:11 ends; follow disabled temporarily, timestamps unchanged."
+    },
+    {
+      "reciter": 7,
+      "verse": "60:13",
+      "status": "deferred",
+      "suppressAutoFollow": true,
+      "reason": "User reports direct selection plays verse 12; verse-level highlight has no word follow. Source word intervals lie before its verse envelope and overlap 60:12. Timestamp repair deferred; contain following for entire 60:11–13 passage."
+    }
+  ]
+}

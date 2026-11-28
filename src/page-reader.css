@@ -1,0 +1,332 @@
+/* A viewport reader: one navigation strip, paper, and one footer. */
+.page-reader {
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 0;
+  overflow: hidden;
+}
+.page-reader button,
+.page-reader select,
+.page-reader input {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 38px;
+  padding: 6px 10px;
+}
+.page-reader button:not(.mushaf-verse-number),
+.page-reader select,
+.page-reader input { min-height:44px; }
+.page-reader button:not(.mushaf-verse-number) { min-width:44px; }
+.page-reader button {
+  cursor: pointer;
+}
+.page-reader button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+.page-reader button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.page-reader :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.page-reader-navigation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.page-reader-chapter-controls { display:flex; align-items:center; gap:6px; min-width:0; direction:ltr; }
+.page-reader-chapter-controls .page-surah-select { flex:1; min-width:44px; }
+.page-home-link { border:1px solid var(--border); border-radius:6px; }
+.page-reader-navigation > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-reader-navigation > span:last-child {
+  text-align: right;
+}
+.page-reader-pagination,
+.page-reader-pagination form,
+.page-reader-pagination label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-reader-pagination input {
+  width: 70px;
+  direction: ltr;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.page-reader-pagination > button {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.page-reader-pagination form > span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+.mushaf-paper {
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--surface);
+  margin: 8px;
+  padding: 20px 4vw;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.mushaf-surah {
+  width: fit-content;
+  min-width: 160px;
+  margin: 0 auto 14px;
+  padding: 7px 28px;
+  text-align: center;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+  font-size: calc(1.25rem * var(--page-scale));
+  color: var(--accent);
+}
+.arabic .mushaf-surah {
+  font-family: var(--arabic);
+  font-size: calc(1.7rem * var(--page-scale));
+}
+.mushaf-basmala {
+  text-align: center;
+  font-family: var(--arabic);
+  font-size: calc(1.8rem * var(--page-scale));
+  margin: 12px 0 18px;
+}
+.mushaf-verses {
+  margin: 0;
+  text-align: justify;
+  line-height: 2.3;
+}
+.arabic .mushaf-verses {
+  font-family: var(--arabic);
+  font-size: calc(1.9rem * var(--page-scale));
+}
+.translation .mushaf-verses {
+  font-size: calc(1.2rem * var(--page-scale));
+  line-height: 1.85;
+}
+.mushaf-verse-number {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.mushaf-paper section + section {
+  margin-top: 20px;
+}
+.page-reader-modes {
+  min-width:0;
+  max-width:100%;
+  flex-wrap:wrap;
+  display: flex;
+  gap: 4px;
+}
+.page-reader-modes button { max-width:100%; overflow-wrap:anywhere; }
+.page-reader-modes [aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.page-reader-bottom .reading-mode-switch {
+  margin: 0;
+}
+.page-reader-font {
+  display: flex;
+  gap: 8px;
+}
+.page-mode-entry {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 9px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+}
+.page-reader-bottom {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  min-height: 66px;
+}
+.page-reader-bottom .page-reader-modes {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+.page-audio {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  position: relative;
+}
+.page-reader .page-play-button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+  padding:0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 1.25rem;
+}
+.page-audio [role='alert'] {
+  position: absolute;
+  z-index: 101; /* Recovery stays actionable above the selected-verse tools. */
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  width: max-content;
+  max-width: min(28rem, calc(100vw - 24px));
+  white-space: normal;
+  font-size: 0.8rem;
+}
+.page-reader-bottom > .desktop-reading-mode {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  margin-right: 140px;
+}
+.page-reader-bottom > .page-reader-settings {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+.page-verse-active {
+  background: var(--accent-light);
+  border-radius: 4px;
+}
+.page-reflections {
+  font-size: calc(1.25rem * var(--page-scale));
+  line-height: 1.85;
+  color: var(--text);
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.page-reflections p + p {
+  margin-top: 12px;
+}
+.page-reader-navigation .page-surah-select {
+  min-width: 0;
+  width: 100%;
+  max-width: 250px;
+}
+@media (max-width: 768px) {
+  .page-reader-navigation {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+  .page-reader-navigation > span:last-child,
+  .page-reader-pagination label > input + span,
+  .page-reader-pagination form > span {
+    display: none;
+  }
+  .page-reader-pagination label {
+    font-size: 0;
+    gap: 0;
+  }
+  .page-reader-pagination input {
+    font-size: 0.9rem;
+    width: 5rem;
+    min-width: 5rem;
+    flex: 0 0 5rem;
+    padding-inline: 8px;
+  }
+  .page-reader-pagination form > button {
+    display: none;
+  }
+  .page-reader-pagination,
+  .page-reader-pagination form {
+    gap: 4px;
+  }
+  .mushaf-paper {
+    margin: 4px;
+    padding: 20px 16px;
+  }
+  .page-reader-bottom {
+    padding: 6px;
+    gap: 6px;
+  }
+  .page-reader-bottom button {
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+  .page-reader-bottom .reading-mode-switch {
+    border: 0;
+    padding: 0;
+    gap: 0;
+    flex-wrap: nowrap;
+  }
+  .page-reader-bottom .reading-mode-switch a {
+    font-size: 0.65rem;
+    padding: 8px 6px;
+    max-width: 82px;
+  }
+  .page-reader-settings summary {
+    font-size: 0.75rem;
+    padding: 8px;
+  }
+}
+@media (max-width: 1200px) and (min-width: 769px) {
+  .page-reader-bottom .reading-mode-switch a {
+    font-size: 0.72rem;
+    padding: 6px;
+  }
+}
+@media (max-width: 768px) {
+  .page-reader-bottom > .page-reader-settings {
+    margin-right: 0;
+  }
+  .page-reader-bottom {
+    gap: 4px;
+  }
+}
+@media (max-width: 768px) {
+  .page-reader-navigation .page-surah-select {
+    font-size: 0.85rem;
+    padding: 6px;
+  }
+}
+@media (min-width: 769px) and (max-width: 1200px) {
+  .page-reader-bottom > .desktop-reading-mode a[aria-current='page'] {
+    display: none;
+  }
+  .page-reader-bottom > .desktop-reading-mode a {
+    padding: 7px;
+    font-size: 0.72rem;
+  }
+}
+
+/* A route/reader selection is distinct from the audio's active word. */
+.page-verse-selected .mushaf-verse-number { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Contextual tools anchor above the actual footer, including text reflow. */
+.page-reader .page-verse-actions button { font:inherit; padding:6px 10px; }
+.page-reader .page-verse-actions .copy-inline-btn { padding:0; }

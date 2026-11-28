@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "status": "context-learning example, not a reviewed word-gloss dataset",
+  "verseKey": "1:1",
+  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+  "translations": [
+    {
+      "language": "fi",
+      "edition": "Holy-V5",
+      "experimental": true,
+      "scope": "whole-verse",
+      "text": "Jumalan, Armollisen, Armahtavan nimeen."
+    },
+    {
+      "language": "en",
+      "edition": "Sahih International",
+      "scope": "whole-verse",
+      "text": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+    }
+  ],
+  "words": [
+    {
+      "occurrenceId": "1:1:1",
+      "position": 1,
+      "arabic": "بِسْمِ",
+      "reviewedMeanings": {
+        "fi": null,
+        "en": null
+      },
+      "audio": [
+        {
+          "reciter": 7,
+          "verseAudioUrl": "https://verses.quran.com/Alafasy/mp3/001001.mp3",
+          "sourceHash": "69b582605b81750b331c91860b9616af4ebd6cc05281f398f9660f3d10363f81",
+          "intervals": [
+            {
+              "fromMs": 60,
+              "toMs": 610,
+              "positions": [
+                1
+              ],
+              "grouped": false
+            }
+          ]
+        },
+        {
+          "reciter": 3,
+          "verseAudioUrl": "https://verses.quran.com/Sudais/mp3/001001.mp3",
+          "sourceHash": "bdeca7b35f099b5a587813fb2e17d164cb4a971d74e4ff1b7acd937b792d94a7",
+          "intervals": [
+            {
+              "fromMs": 380,
+              "toMs": 730,
+              "positions": [
+                1
+              ],
+              "grouped": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "occurrenceId": "1:1:2",
+      "position": 2,
+      "arabic": "ٱللَّهِ",
+      "reviewedMeanings": {
+        "fi": null,
+        "en": null
+      },
+      "audio": [
+        {
+          "reciter": 7,
+          "verseAudioUrl": "https://verses.quran.com/Alafasy/mp3/001001.mp3",
+          "sourceHash": "69b582605b81750b331c91860b9616af4ebd6cc05281f398f9660f3d10363f81",
+          "intervals": [
+            {
+              "fromMs": 620,
+              "toMs": 1310,
+              "positions": [
+                2
+              ],
+              "grouped": false
+            }
+          ]
+        },
+        {
+          "reciter": 3,
+          "verseAudioUrl": "https://verses.quran.com/Sudais/mp3/001001.mp3",
+          "sourceHash": "bdeca7b35f099b5a587813fb2e17d164cb4a971d74e4ff1b7acd937b792d94a7",
+          "intervals": [
+            {
+              "fromMs": 740,
+              "toMs": 3082,
+              "positions": [
+                2,
+                3,
+                4
+              ],
+              "grouped": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "occurrenceId": "1:1:3",
+      "position": 3,
+      "arabic": "ٱلرَّحْمَـٰنِ",
+      "reviewedMeanings": {
+        "fi": null,
+        "en": null
+      },
+      "audio": [
+        {
+          "reciter": 7,
+          "verseAudioUrl": "https://verses.quran.com/Alafasy/mp3/001001.mp3",
+          "sourceHash": "69b582605b81750b331c91860b9616af4ebd6cc05281f398f9660f3d10363f81",
+          "intervals": [
+            {
+              "fromMs": 1320,
+              "toMs": 2450,
+              "positions": [
+                3
+              ],
+              "grouped": false
+            }
+          ]
+        },
+        {
+          "reciter": 3,
+          "verseAudioUrl": "https://verses.quran.com/Sudais/mp3/001001.mp3",
+          "sourceHash": "bdeca7b35f099b5a587813fb2e17d164cb4a971d74e4ff1b7acd937b792d94a7",
+          "intervals": [
+            {
+              "fromMs": 740,
+              "toMs": 3082,
+              "positions": [
+                2,
+                3,
+                4
+              ],
+              "grouped": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "occurrenceId": "1:1:4",
+      "position": 4,
+      "arabic": "ٱلرَّحِيمِ",
+      "reviewedMeanings": {
+        "fi": null,
+        "en": null
+      },
+      "audio": [
+        {
+          "reciter": 7,
+          "verseAudioUrl": "https://verses.quran.com/Alafasy/mp3/001001.mp3",
+          "sourceHash": "69b582605b81750b331c91860b9616af4ebd6cc05281f398f9660f3d10363f81",
+          "intervals": [
+            {
+              "fromMs": 2460,
+              "toMs": 5970,
+              "positions": [
+                4
+              ],
+              "grouped": false
+            }
+          ]
+        },
+        {
+          "reciter": 3,
+          "verseAudioUrl": "https://verses.quran.com/Sudais/mp3/001001.mp3",
+          "sourceHash": "bdeca7b35f099b5a587813fb2e17d164cb4a971d74e4ff1b7acd937b792d94a7",
+          "intervals": [
+            {
+              "fromMs": 740,
+              "toMs": 3082,
+              "positions": [
+                2,
+                3,
+                4
+              ],
+              "grouped": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

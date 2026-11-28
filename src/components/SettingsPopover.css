@@ -1,0 +1,66 @@
+.page-reader-settings summary {
+  cursor: pointer;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.page-reader-settings-panel {
+  position: absolute;
+  right: 16px;
+  bottom: calc(100% + 8px);
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  max-height: 70dvh;
+  overflow: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px #0002;
+  z-index: 10;
+}
+.page-reader-settings-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+.page-reader-settings-panel select {
+  width: 100%;
+}
+
+.page-reader-settings summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  min-height: 44px;
+}
+.page-reader-settings summary::-webkit-details-marker {
+  display: none;
+}
+.page-reader-settings summary > svg {
+  display: none;
+  width: 24px;
+  height: 24px;
+}
+.page-reader-settings[open] summary {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (max-width: 768px) {
+  .page-reader-settings summary {
+    width: 44px;
+    padding: 8px;
+  }
+  .page-reader-settings .settings-summary-text {
+    display: none;
+  }
+  .page-reader-settings summary > svg {
+    display: block;
+  }
+}

@@ -1,0 +1,645 @@
+.rbar-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--nav-text);
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.rbar-mobile-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+/* ─── Reader bar — THE single header on chapter pages ──────── */
+.rbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.rbar-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  color: var(--nav-text);
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.rbar-back:hover {
+  background: rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+}
+
+/* Surah dropdown select — compact, white-on-green */
+.rbar-surah-select {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--nav-text);
+  background: rgba(255, 255, 255, 0.12)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23ffffff'/%3E%3C/svg%3E")
+    no-repeat right 0.5rem center;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  padding: 0.3rem 1.8rem 0.3rem 0.6rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rbar-surah-select:hover,
+.rbar-surah-select:focus {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.7);
+  outline: none;
+}
+.rbar-surah-select option {
+  background: #1a6b3c;
+  color: white;
+}
+
+.rbar-meta {
+  font-size: 0.7rem;
+  color: var(--nav-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.rbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+.rbar-divider {
+  width: 1px;
+  height: 1.5rem;
+  background: rgba(255, 255, 255, 0.25);
+  margin: 0 0.2rem;
+}
+
+/* Language select in reader-bar */
+.rbar-lang {
+  min-width: 70px;
+}
+
+/* QE-style labeled control buttons */
+.rbar-ctrl-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 2rem;
+  padding: 0 0.6rem;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  background: none;
+  cursor: pointer;
+  color: var(--nav-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--sans);
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.rbar-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--nav-text);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.rbar-ctrl-btn.active {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--nav-text);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.rbar-ctrl-btn svg {
+  flex-shrink: 0;
+}
+.rbar-ctrl-sm {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  justify-content: center;
+  font-size: 1rem;
+}
+/* Small chevron inside button */
+.rbar-ctrl-btn svg:last-child {
+  opacity: 0.6;
+}
+
+/* Icon group — relative for dropdown */
+.rbar-icon-group {
+  position: relative;
+}
+/* Keep old icon-btn for compatibility */
+.rbar-icon-btn {
+  position: relative;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 7px;
+  border: 1.5px solid transparent;
+  background: none;
+  cursor: pointer;
+  color: var(--nav-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  font-size: 0.95rem;
+}
+.rbar-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--nav-text);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.rbar-icon-btn.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--nav-text);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.rbar-ctrl-badge {
+  font-size: 0.6rem;
+  opacity: 0.7;
+}
+
+/* Dropdown panel — clean white card */
+.rbar-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.85rem;
+  min-width: 200px;
+  max-width: 320px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.rbar-panel p.rbar-panel-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0 0 0.1rem;
+}
+.rbar-panel .styled-select {
+  width: 100%;
+}
+.rbar-panel-view .rbar-view-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.rbar-bg-row {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  align-items: center;
+}
+.view-row-label {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+  min-width: 3.5rem;
+}
+
+/* Background color swatches */
+.bg-swatches {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.bg-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition:
+    transform 0.1s,
+    border-color 0.1s;
+}
+.bg-swatch:hover {
+  transform: scale(1.15);
+}
+.bg-swatch.active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+.bg-swatch-default {
+  background: #fdfcf8;
+}
+.bg-swatch-parchment {
+  background: #f5f0e8;
+}
+.bg-swatch-sage {
+  background: #f0f5f0;
+}
+.bg-swatch-sepia {
+  background: #f4e8d0;
+}
+
+/* Reflections dropdown button when active (reflection visible) */
+.rbar-reflect-active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Click-outside overlay */
+.rbar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  background: transparent;
+}
+
+/* Hidden audio — keep <audio> in DOM, hide everything else */
+.audio-hidden {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.chapter-page {
+  padding-top: 0.5rem;
+}
+.chapter-header {
+  display: none;
+}
+
+/* Reader header: one desktop band; navigation plus icon rail on mobile. */
+.reader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nav-bg);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 8px;
+  height: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  flex-wrap: nowrap;
+  min-height: 76px;
+  isolation: isolate;
+}
+.reader-bar .rbar-left {
+  flex: 0 1 310px;
+  min-width: 200px;
+  overflow: visible;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reader-bar .rbar-back {
+  width: 32px;
+  height: 36px;
+}
+.reader-bar .rbar-surah-select {
+  flex: 1;
+  min-width: 0;
+  max-width: 230px;
+  height: 36px;
+}
+.rbar-verse-jump {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 40px;
+  color: var(--nav-text);
+  font-size: 0.72rem;
+}
+.rbar-verse-jump select {
+  width: 64px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  color: var(--nav-text);
+  background: var(--nav-bg);
+}
+.reader-bar .rbar-meta {
+  display: none;
+}
+.reader-bar .rbar-right {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-left: 12px;
+}
+.reader-bar .rbar-icon-group {
+  min-width: 0;
+}
+.reader-bar .rbar-ctrl-btn {
+  height: 52px;
+  padding: 0 10px;
+  color: var(--nav-text);
+  gap: 8px;
+}
+.reader-bar .rbar-icon-group:first-child,
+.reader-bar .rbar-icon-group:nth-child(2) {
+  flex: 1;
+  max-width: 210px;
+}
+.reader-bar .rbar-icon-group:first-child > button,
+.reader-bar .rbar-icon-group:nth-child(2) > button {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+}
+.rbar-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 4px;
+}
+.rbar-choice-label {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+.rbar-choice strong {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.reader-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+.reader-bar .rbar-ctrl-btn > svg:not(.reader-icon),
+.reader-bar .rbar-ctrl-badge {
+  display: none;
+}
+.reader-bar .rbar-divider {
+  display: none;
+}
+.reader-bar .rbar-ctrl-sm {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+}
+.reader-bar .lang-selector-wrap {
+  flex-shrink: 0;
+}
+.reader-bar .rbar-lang {
+  min-width: 65px;
+  max-width: 100px;
+}
+.reader-bar .rbar-mobile-menu-btn {
+  display: none;
+}
+.reader-bar button:focus-visible,
+.reader-bar select:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.reader-bar .rbar-panel {
+  text-align: left;
+  white-space: normal;
+  width: 320px;
+  min-width: 0;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+}
+.reader-bar .rbar-panel-view {
+  width: 340px;
+}
+.reader-bar .rbar-panel .background-option {
+  min-width: 0;
+  white-space: normal;
+}
+.background-option > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.verse-item {
+  scroll-margin-top: 110px;
+}
+
+/* Named paper samples replace the tiny, unlabeled color dots. */
+.rbar-panel-view .rbar-bg-row {
+  align-items: stretch;
+  border-color: var(--border);
+}
+.rbar-bg-row .view-row-label {
+  width: 100%;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.background-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.background-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: start;
+}
+.background-option:hover {
+  border-color: var(--accent);
+}
+.background-option[aria-pressed='true'] {
+  border: 2px solid var(--accent);
+  padding: 7px;
+  background: var(--accent-light);
+}
+.background-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.background-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 34px;
+  flex-shrink: 0;
+  color: #27402b;
+  border: 1px solid #a8afa5;
+  border-radius: 4px;
+}
+.background-note {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin: 0;
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+  .reader-bar .rbar-left {
+    flex-basis: 240px;
+    min-width: 180px;
+  }
+  .reader-bar .rbar-right {
+    gap: 2px;
+    padding-left: 6px;
+  }
+  .reader-bar .rbar-ctrl-btn {
+    padding: 0 7px;
+  }
+  .reader-bar .rbar-ctrl-btn > span:not(.rbar-choice) {
+    display: none;
+  }
+  .reader-bar .rbar-icon-group:first-child .reader-icon,
+  .reader-bar .rbar-icon-group:nth-child(2) .reader-icon {
+    display: none;
+  }
+}
+/* Tablet widths also need the compact rail to preserve the Surah selector. */
+@media (max-width: 1024px) {
+  .reader-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    min-height: 60px;
+    padding: 6px;
+    gap: 4px;
+  }
+  .reader-bar .rbar-left {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+  .reader-bar .rbar-back {
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .reader-bar .rbar-surah-select {
+    width: 0;
+    max-width: none;
+    min-width: 0;
+    height: 40px;
+    font-size: 0.8rem;
+    padding-left: 6px;
+  }
+  .rbar-verse-jump {
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .rbar-verse-jump > span {
+    display: none;
+  }
+  .rbar-verse-jump select {
+    width: 44px;
+    height: 40px;
+  }
+  .reader-bar .rbar-right {
+    flex: 0 0 auto;
+    display: flex;
+    padding: 0;
+    gap: 4px;
+  }
+  .reader-bar .rbar-icon-group,
+  .reader-bar .rbar-ctrl-sm,
+  .reader-bar .rbar-divider {
+    display: none;
+  }
+  .reader-bar .rbar-mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 8px;
+  }
+  .reader-bar .lang-selector-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 8px;
+  }
+  .reader-bar .lang-globe-icon {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    color: var(--nav-text);
+    pointer-events: none;
+  }
+  .reader-bar .rbar-lang {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: none;
+    opacity: 0;
+    cursor: pointer;
+    padding: 0;
+  }
+  .verse-item {
+    scroll-margin-top: 78px;
+  }
+}
+
+/* Native fields grow with enlarged UI text instead of clipping their value. */
+.reader-bar .rbar-surah-select,
+.reader-bar .rbar-verse-jump select { height:auto; min-height:44px; }
+
+/* Hit areas apply to the native control, including tablet/landscape rails. */
+.reader-bar .rbar-back,
+.reader-bar .rbar-ctrl-sm,
+.reader-bar .rbar-lang { min-width:var(--touch-target); min-height:var(--touch-target); }
+@media(max-width:1024px){
+ .reader-bar .lang-selector-wrap { border:0; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35); }
+ .reader-bar .lang-selector-wrap:hover,
+ .reader-bar .lang-selector-wrap:focus-within { box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7); }
+}
+
+/* Give the chapter name the space formerly consumed by the offset verse control. */
+@media (min-width:1025px) {
+ .reader-bar .rbar-left { flex:0 1 420px; min-width:320px; flex-wrap:nowrap; }
+ .reader-bar .rbar-surah-select { min-width:160px; max-width:none; }
+ .reader-bar .rbar-verse-jump { margin-left:0; gap:4px; flex:0 0 auto; }
+}

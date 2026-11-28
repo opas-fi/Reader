@@ -1,0 +1,13 @@
+{
+  "normalizations": [
+    {
+      "reciter": 7,
+      "verse": "60:12",
+      "sourceTimingSha256": "1078cbbf2dc348fcf61ef62e74d4744f1954dc9de5b181d54d6b8c3b176b44ca",
+      "count": 38,
+      "offset": 1,
+      "reviewed": "2026-11-14",
+      "reason": "All 38 source segments are sequentially numbered 0–37; canonical text has 38 positions numbered 1–38. Shift positions only, preserving every timestamp."
+    }
+  ]
+}

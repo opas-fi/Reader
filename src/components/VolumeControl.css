@@ -1,0 +1,71 @@
+.volume-control {
+  position: relative;
+  flex-shrink: 0;
+}
+.volume-trigger {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.volume-trigger svg {
+  width: 22px;
+  height: 22px;
+}
+.volume-panel {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  width: 220px;
+  max-width: calc(100vw - 24px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 4px 24px #0003;
+  z-index: 350;
+}
+.volume-panel label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+.volume-panel input {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  accent-color: var(--accent);
+}
+.volume-panel button {
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 5px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.volume-control :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.page-audio > .volume-control {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 2px;
+}
+.bp-volume {
+  position: absolute;
+  right: 52px;
+  color: white;
+}

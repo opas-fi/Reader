@@ -1,0 +1,23 @@
+{
+  "37:130": {
+    "timingToText": {
+      "3": 3,
+      "4": 3
+    },
+    "reason": "The canonical text groups إِلْ يَاسِينَ at position 3; both chapter audio segmentations split it across timing positions 3 and 4.",
+    "source": "https://api.qurancdn.com/api/qdc/verses/by_key/37:130?words=true&word_fields=text_uthmani",
+    "reviewed": "2026-11-13",
+    "fallbackTokenGroups": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  }
+}

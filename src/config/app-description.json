@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "locales": {
+    "en": {
+      "summary": "Read the Holy Quran in Arabic with Finnish or English translations.",
+      "slides": [
+        {
+          "id": "listen",
+          "title": "Read and listen to the Holy Quran",
+          "body": "Listen to your chosen reciter and follow each highlighted Arabic word, alongside Finnish or English translations."
+        },
+        {
+          "id": "reflect",
+          "title": "Finnish and English reflections",
+          "body": "Explore available reflections in Finnish and English."
+        },
+        {
+          "id": "browse",
+          "title": "Surah or page",
+          "body": "Browse by Surah or read page by page."
+        }
+      ]
+    },
+    "fi": {
+      "summary": "Lue Pyhää Koraania arabiaksi sekä suomen- tai englanninkielisenä käännöksenä.",
+      "slides": [
+        {
+          "id": "listen",
+          "title": "Lue ja kuuntele Pyhää Koraania",
+          "body": "Kuuntele valitsemaasi lausujaa ja seuraa korostettuja arabian sanoja suomen- tai englanninkielisen käännöksen rinnalla."
+        },
+        {
+          "id": "reflect",
+          "title": "Pohdintoja suomeksi ja englanniksi",
+          "body": "Tutustu saatavilla oleviin pohdintoihin suomeksi ja englanniksi."
+        },
+        {
+          "id": "browse",
+          "title": "Suura tai sivu",
+          "body": "Selaa suurittain tai lue sivu kerrallaan."
+        }
+      ]
+    },
+    "ar": {
+      "summary": "اقرأ القرآن الكريم بالعربية مع الترجمة الفنلندية أو الإنجليزية.",
+      "slides": [
+        {
+          "id": "listen",
+          "title": "اقرأ القرآن الكريم واستمع إليه",
+          "body": "استمع إلى القارئ الذي تختاره وتابع الكلمات العربية المميزة، إلى جانب الترجمة الفنلندية أو الإنجليزية."
+        },
+        {
+          "id": "reflect",
+          "title": "تأملات بالفنلندية والإنجليزية",
+          "body": "اطلع على التأملات المتاحة بالفنلندية والإنجليزية."
+        },
+        {
+          "id": "browse",
+          "title": "سورة أو صفحة",
+          "body": "تصفح حسب السورة أو اقرأ صفحة بصفحة."
+        }
+      ]
+    }
+  }
+}

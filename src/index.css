@@ -1,0 +1,1579 @@
+.playback-recovery { margin:.5rem 0; padding:.65rem; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
+.playback-recovery p { margin:0 0 .5rem; overflow-wrap:anywhere; }
+.playback-recovery button { min-width:var(--touch-target); min-height:var(--touch-target); }
+.route-fallback { padding:2rem 1rem; }
+.reader-home-link { display:inline-flex; align-items:center; justify-content:center; flex:0 0 44px; min-width:44px; min-height:44px; color:inherit; }
+/* ─── Design tokens ─────────────────────────────────────────── */
+/* Verse actions keep their physical order when the UI language changes. */
+.chapter-page .verse-item{display:flex;flex-direction:column;align-items:stretch;gap:.65rem;background:var(--surface);border:1px solid var(--border);padding:1rem 1.2rem;margin:1rem 0;}
+.chapter-page .verse-item .verse-number{order:0;align-self:flex-start;}
+.chapter-page .verse-item .verse-arabic{order:1;align-self:stretch;text-align:right;min-width:0;}
+.chapter-page .verse-item .verse-trans-col{order:2;align-self:stretch;text-align:left;min-width:0;}
+.chapter-page .verse-reflection-row{order:3;grid-column:1 / -1;grid-row:2;min-width:0;}
+.chapter-page .verse-actions{order:4;grid-row:3;}
+@media(min-width:640px){
+ .chapter-page .verse-item{display:grid;direction:ltr;grid-template-columns:minmax(0,1fr) 2.5rem minmax(0,1fr);align-items:start;column-gap:1.5rem;}
+ .chapter-page .verse-item .verse-number{grid-column:2;grid-row:1;}
+ .chapter-page .verse-item .verse-arabic{grid-column:3;grid-row:1;}
+ .chapter-page .verse-item .verse-trans-col{grid-column:1;grid-row:1;}
+ .chapter-page .verse-item.no-trans{grid-template-columns:2.5rem minmax(0,1fr);}
+ .chapter-page .verse-item.no-trans .verse-number{grid-column:1;}
+ .chapter-page .verse-item.no-trans .verse-arabic{grid-column:2;}
+ .chapter-page .verse-item.no-arabic{grid-template-columns:minmax(0,1fr) 2.5rem;}
+ .chapter-page .verse-item.no-arabic .verse-number{grid-column:2;}
+}
+.verse-actions{order:3;grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;direction:ltr;padding-top:.6rem;border-top:1px solid var(--border);}
+.verse-actions button{min-width:44px;min-height:44px;padding:.4rem .7rem;display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--accent);font:inherit;cursor:pointer;}
+.verse-actions button:disabled{color:var(--text-muted);opacity:.6;cursor:not-allowed;}
+.verse-actions button.copy-inline-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0;flex:0 0 44px;float:none;margin:0;}
+.verse-actions button.copy-inline-btn:not(:disabled){opacity:1;}
+.verse-actions .copy-inline-btn>svg{display:block;width:18px;height:18px;flex-shrink:0;}
+.verse-actions .reader-icon{width:18px;height:18px;}
+.verse-details-overlay{position:fixed;inset:0;z-index:200;background:#0006;display:flex;justify-content:flex-end;direction:ltr;}
+.verse-details{width:min(460px,100%);height:100dvh;overflow:auto;padding:1.5rem;background:var(--bg);color:var(--text);box-shadow:-4px 0 30px #0002;}
+.verse-details-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.verse-details-heading h2{font-size:1.2rem;}
+.verse-details-heading button{min-width:44px;min-height:44px;}
+.verse-details-arabic{font-family:var(--arabic);font-size:1.9rem;line-height:2.2;}
+.verse-details-text{font-size:var(--trans-font-size);line-height:1.9;white-space:pre-wrap;}
+.verse-details label{display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.verse-details select{min-height:44px;}
+.page-verse-actions{position:absolute;bottom:calc(100% + 8px);max-height:min(60dvh,calc(100dvh - 180px));overflow-y:auto;left:50%;transform:translateX(-50%);z-index:100;max-width:650px;width:calc(100% - 24px);padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 4px 25px #0003;}
+.page-verse-actions>button{float:right;}
+.page-reader button.mushaf-verse-number{border:0;background:transparent;color:var(--accent);padding:0 4px;display:inline;font:inherit;}
+.audio-source-debug{font-size:.75rem;max-width:240px;overflow-wrap:anywhere;}
+.mushaf-verse-number{border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;}
+@media(max-width:600px){.verse-actions button{flex:0 1 auto;font-size:.85rem;}.verse-details-overlay{align-items:flex-end;}.verse-details{height:78dvh;width:100%;border-radius:16px 16px 0 0;}}
+:root {
+  --bg: #fdfcf8;
+  --surface: #ffffff;
+  --border: #e8e4dc;
+  --text: #2d2a26;
+  --text-muted: #7a7571;
+  --accent: #1a6b3c;
+  --accent-light: #e8f5ee;
+  --nav-bg: #1a6b3c; /* colored nav bar */
+  --nav-text: #ffffff;
+  --nav-text-muted: rgba(255, 255, 255, 0.7);
+  --player-bg: #1a6b3c; /* colored bottom player */
+  /* Font sizes — adjustable via font-size controls (+/-) */
+  --arabic-font-size: 1.8rem;
+  --trans-font-size: 1.25rem;
+  --nav-h: 52px;
+  --player-h: 56px;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --arabic:
+    'Noto Naskh Arabic', 'Traditional Arabic', 'Arial Unicode MS', serif;
+  font: 16px/1.6 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Dark theme ─────────────────────────────────────────────── */
+/* System preference (when not explicitly overridden) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #1a1916;
+    --surface: #242220;
+    --border: #3a3730;
+    --text: #e8e4dc;
+    --text-muted: #9a9590;
+    --accent: #4caf78;
+    --accent-light: #1a2e22;
+    --nav-bg: #1a2e22;
+    --player-bg: #1a2e22;
+  }
+}
+/* Explicit dark override */
+[data-theme='dark'] {
+  --bg: #1a1916;
+  --surface: #242220;
+  --border: #3a3730;
+  --text: #e8e4dc;
+  --text-muted: #9a9590;
+  --accent: #4caf78;
+  --accent-light: #1a2e22;
+  --nav-bg: #1a2e22;
+  --player-bg: #1a2e22;
+}
+/* Explicit light override (keeps light even if system is dark) */
+[data-theme='light'] {
+  --bg: #fdfcf8;
+  --surface: #ffffff;
+  --border: #e8e4dc;
+  --text: #2d2a26;
+  --text-muted: #7a7571;
+  --accent: #1a6b3c;
+  --accent-light: #e8f5ee;
+  --nav-bg: #1a6b3c;
+  --player-bg: #1a6b3c;
+}
+
+/* ─── Background color presets (light mode only; dark mode takes priority) ── */
+html[data-bg='parchment'] {
+  --bg: #f5f0e8;
+  --surface: #faf7f2;
+}
+html[data-bg='sage'] {
+  --bg: #f0f5f0;
+  --surface: #f8fbf8;
+}
+html[data-bg='sepia'] {
+  --bg: #f4e8d0;
+  --surface: #fdf5e6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+}
+p {
+  margin: 0;
+}
+
+/* ─── Accessibility: skip navigation ────────────────────────── */
+.skip-nav {
+  position: absolute;
+  top: -999px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 0 0 6px 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: top 0.1s;
+}
+.skip-nav:focus {
+  top: 0;
+  text-decoration: none;
+}
+
+/* Global focus ring — visible for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── App shell ─────────────────────────────────────────────── */
+.app {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: var(--nav-h);
+  background: var(--nav-bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 0.75rem;
+}
+
+.app-logo {
+  font-family: var(--arabic);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--nav-text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.app-logo::before {
+  content: '☪';
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+.app-logo:hover {
+  text-decoration: none;
+  opacity: 0.85;
+  color: var(--nav-text);
+}
+
+/* Nav right side: theme toggle + language */
+.app-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Theme toggle */
+.theme-toggle-btn {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--nav-text);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Globe + language selector wrapper */
+.lang-selector-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: all 0.15s;
+  overflow: hidden;
+}
+.lang-selector-wrap:hover,
+.lang-selector-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.lang-globe-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.8);
+  margin-left: 0.5rem;
+}
+
+/* Language select in nav — white/transparent variant (no own border — wrapper handles it) */
+.nav-lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.3rem 1.8rem 0.3rem 0.4rem;
+  border: none;
+  border-radius: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23ffffff'/%3E%3C/svg%3E")
+    no-repeat right 0.5rem center;
+  color: var(--nav-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: all 0.15s;
+  min-width: 70px;
+  outline: none;
+}
+/* Neutral options; native popup hover/selection may also use OS highlight colours. */
+.nav-lang-select option { background: var(--surface); color: var(--text); }
+.nav-lang-select option:checked { background: var(--accent-light); color: var(--text); }
+.nav-lang-select option:hover, .nav-lang-select option:focus { background: var(--accent); color: var(--bg); }
+.nav-lang-select { color-scheme: light; }
+html[data-theme='dark'] .nav-lang-select { color-scheme: dark; }
+@media(prefers-color-scheme:dark){html:not([data-theme='light']) .nav-lang-select{color-scheme:dark;}}
+
+.app-footer {
+  margin-top: auto;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Shared styled select ──────────────────────────────────── */
+/* Single definition used by both the UI-language and translation selectors */
+.styled-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.4rem 2.2rem 0.4rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  /* Custom chevron — colour matches --text-muted */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a7571'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-family: var(--sans);
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s;
+  /* Fit content; never collapse */
+  min-width: 0;
+  max-width: 100%;
+}
+.styled-select:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-light);
+}
+.styled-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(26, 107, 60, 0.18);
+  background-color: var(--accent-light);
+}
+/* Dark-mode chevron */
+@media (prefers-color-scheme: dark) {
+  .styled-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239a9590'/%3E%3C/svg%3E");
+  }
+}
+/* RTL: flip the chevron to the left */
+[dir='rtl'] .styled-select {
+  padding: 0.4rem 0.75rem 0.4rem 2.2rem;
+  background-position: left 0.7rem center;
+}
+
+/* Screen-reader-only label utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* These live regions exist in every verse. Anchor their clipped boxes to the
+   viewport so absolute static positions cannot escape the bounded reading pane. */
+.sr-only.copy-status {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 0;
+}
+
+/* ─── Language switcher (nav bar) ───────────────────────────── */
+.lang-switcher {
+  display: flex;
+  align-items: center;
+}
+/* The nav select should fit its content, not stretch */
+.lang-switcher .styled-select {
+  width: auto;
+}
+
+/* ─── Home page ─────────────────────────────────────────────── */
+.home-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+  width: 100%;
+}
+
+.home-hero {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+}
+.home-title {
+  font-family: var(--arabic);
+  font-size: 2.8rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.home-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+.home-stats {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* ─── Search ────────────────────────────────────────────────── */
+.search-bar {
+  margin: 0 auto 2rem;
+  max-width: 500px;
+}
+.search-input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-input:focus {
+  border-color: var(--accent);
+}
+
+/* ─── Chapter grid ──────────────────────────────────────────── */
+.chapter-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.chapter-card {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.chapter-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  text-decoration: none;
+}
+
+.chapter-number {
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.chapter-names {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.chapter-arabic {
+  font-family: var(--arabic);
+  font-size: 1.15rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+.chapter-transliterated {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.chapter-translated {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.chapter-meta {
+  grid-column: 2;
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ─── Chapter page ──────────────────────────────────────────── */
+.chapter-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+  width: 100%;
+}
+
+/* ─── Verse reflections — full-width row under both columns ─────── */
+.verse-reflection-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.85rem;
+  background: color-mix(in srgb, var(--accent-light) 55%, var(--bg));
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+/* On desktop, reflection row spans all three grid columns */
+@media (min-width: 640px) {
+  .verse-reflection-row {
+    grid-column: 1 / 4;
+  }
+}
+
+.verse-reflection-icon {
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  opacity: 0.65;
+}
+.verse-reflection-text {
+  flex: 1;
+  font-size: var(--trans-font-size);
+  line-height: 1.85;
+  color: var(--text);
+  font-style: normal;
+}
+/* Old class kept for compat */
+.verse-reflection {
+  display: none;
+}
+
+/* ─── Audio player ──────────────────────────────────────────── */
+.audio-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.audio-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+.audio-btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+.audio-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.audio-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 120px;
+}
+.audio-reciter {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.audio-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.audio-error {
+  font-size: 0.75rem;
+  color: #c0392b;
+}
+
+.audio-seek {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.audio-seek:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ─── Verse list ─────────────────────────────────────────────── */
+/* ─── Verse list — responsive two-column layout ─────────────── */
+.verse-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ── Base styles (mobile first) ───────────────────────────────── */
+/* Mobile: flex-column.  Arabic (order:1) appears ABOVE translation (order:2) */
+.verse-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.verse-item:last-child {
+  border-bottom: none;
+}
+
+.verse-number {
+  order: 0;
+  align-self: flex-start;
+}
+.verse-arabic {
+  order: 1;
+}
+.verse-trans-col {
+  order: 2;
+}
+.verse-copy-btns {
+  order: 3;
+}
+
+/* ── Desktop (≥ 640 px): 3-column grid ───────────────────────── */
+/* Columns: [translation] [verse-number] [arabic]                 */
+@media (min-width: 640px) {
+  .verse-item {
+    display: grid;
+    /* default: both columns */
+    grid-template-columns: 1fr 2.5rem 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 1.5rem;
+    row-gap: 0;
+    align-items: start;
+  }
+  /* Position each child explicitly */
+  .verse-number {
+    grid-row: 1;
+    grid-column: 2;
+    order: unset;
+    margin-top: 0.4rem;
+  }
+  .verse-arabic {
+    grid-row: 1;
+    grid-column: 3;
+    order: unset;
+  }
+  .verse-trans-col {
+    grid-row: 1;
+    grid-column: 1;
+    order: unset;
+  }
+  .verse-copy-btns {
+    grid-row: 2;
+    grid-column: 1 / 4;
+    order: unset;
+  }
+
+  /* ── 1-column: Arabic only (translation hidden) */
+  .verse-item.no-trans {
+    grid-template-columns: 2.5rem 1fr;
+  }
+  .verse-item.no-trans .verse-number {
+    grid-column: 1;
+  }
+  .verse-item.no-trans .verse-arabic {
+    grid-column: 2;
+  }
+  .verse-item.no-trans .verse-copy-btns {
+    grid-column: 1 / 3;
+  }
+
+  /* ── 1-column: Translation only (Arabic hidden) */
+  .verse-item.no-arabic {
+    grid-template-columns: 1fr 2.5rem;
+  }
+  .verse-item.no-arabic .verse-trans-col {
+    grid-column: 1;
+  }
+  .verse-item.no-arabic .verse-number {
+    grid-column: 2;
+  }
+  .verse-item.no-arabic .verse-copy-btns {
+    grid-column: 1 / 3;
+  }
+}
+
+/* ── Verse number circle ──────────────────────────────────────── */
+.verse-number {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ── Translation wrapper ──────────────────────────────────────── */
+.verse-trans-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+/* backwards compat — old class name used in active-verse highlight CSS */
+.verse-translation-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.verse-arabic {
+  font-family: var(--arabic);
+  font-size: var(--arabic-font-size);
+  line-height: 2;
+  text-align: right;
+  color: var(--text);
+  direction: rtl;
+}
+
+.verse-translation {
+  font-size: var(--trans-font-size);
+  line-height: 1.75;
+  color: var(--text);
+  text-align: left;
+  direction: ltr;
+}
+
+/* ─── Chapter nav ───────────────────────────────────────────── */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem 0 1rem;
+  gap: 1rem;
+}
+.chapter-nav-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color 0.15s;
+}
+.chapter-nav-btn:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+  color: var(--accent);
+}
+
+/* ─── Translation picker ─────────────────────────────────────── */
+.translation-picker {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+/* compact mode: no outer label, just the controls */
+.translation-picker.compact {
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.translation-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.translation-controls .styled-select {
+  width: 100%;
+}
+.secondary-select {
+  opacity: 0.9;
+}
+
+/* "Show second translation" checkbox row */
+.secondary-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.secondary-toggle input[type='checkbox'] {
+  accent-color: var(--accent);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.secondary-toggle:hover {
+  color: var(--accent);
+}
+
+/* Multi-translation verse stacking */
+.verse-translation.multi {
+  margin-top: 0.3rem;
+}
+.trans-lang-tag {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* ─── Active verse highlight ────────────────────────────────── */
+.verse-item.verse-active {
+  background: var(--accent-light);
+  border-bottom-color: transparent;
+  border-radius: 8px;
+}
+
+/* ─── Word-level highlight ──────────────────────────────────── */
+.arabic-word {
+  display: inline;
+  border-radius: 3px;
+  padding: 0 1px;
+  transition:
+    background 0.1s,
+    color 0.1s;
+}
+.arabic-word.word-active {
+  background: var(--accent);
+  color: white;
+  border-radius: 4px;
+}
+
+/* ─── Reader settings panel ────────────────────────────────── */
+/* -- Reader toolbar (always visible, quranexplorer style) -- */
+.reader-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.toolbar-group + .toolbar-group {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border);
+}
+.toolbar-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.toolbar-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.toolbar-select {
+  min-width: 140px;
+  max-width: 220px;
+}
+.toolbar-view {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+[dir='rtl'] .toolbar-view {
+  margin-left: 0;
+  margin-right: auto;
+}
+.reader-settings {
+  margin-top: 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+.setting-row:last-child {
+  border-bottom: none;
+}
+.setting-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  width: 6rem;
+  flex-shrink: 0;
+}
+.setting-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+.setting-row .styled-select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ─── Reader controls (font size + hide toggles) ─────────────── */
+.reader-controls-row {
+  gap: 0.5rem;
+}
+.reader-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.reader-ctrl-btn {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1;
+  min-width: 2rem;
+  text-align: center;
+}
+.reader-ctrl-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.reader-ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.reader-ctrl-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.reader-ctrl-divider {
+  width: 1px;
+  height: 1.2rem;
+  background: var(--border);
+  margin: 0 0.15rem;
+}
+
+/* Audio online/offline badge */
+.audio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.audio-badge::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.audio-badge.local {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.audio-badge.local::before {
+  background: var(--accent);
+}
+.audio-badge.cdn {
+  background: #fff3cd;
+  color: #856404;
+}
+.audio-badge.cdn::before {
+  background: #ffc107;
+}
+@media (prefers-color-scheme: dark) {
+  .audio-badge.cdn {
+    background: #332b00;
+    color: #ffd060;
+  }
+}
+
+.state-msg {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+.state-msg.error {
+  color: #c0392b;
+}
+
+/* ─── Continue reading banner ───────────────────────────────── */
+.continue-reading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.continue-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.continue-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.continue-chapter {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.continue-arabic {
+  font-family: var(--arabic);
+  font-size: 1.1rem;
+}
+.continue-btn {
+  padding: 0.45rem 1rem;
+  background: var(--accent);
+  color: white;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.continue-btn:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+/* ─── Inline copy buttons (next to Arabic / translation) ─────── */
+/* Remove old separate copy-btns block (kept for grid positioning) */
+.verse-copy-btns {
+  display: none;
+} /* no longer used as separate row */
+
+/* Inline copy: tiny icon that appears on hover, positioned in-flow */
+.copy-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.15s;
+  vertical-align: middle;
+  margin-inline-start: 0.3rem;
+  flex-shrink: 0;
+}
+.copy-inline-btn.copied {
+  color: #22c55e;
+  opacity: 1 !important;
+}
+/* Arabic copy floats right inside the Arabic paragraph */
+.copy-ar {
+  direction: ltr;
+  float: left;
+  margin-inline-start: 0;
+  margin-inline-end: 0.3rem;
+  margin-top: 0.2rem;
+}
+/* Translation copy aligns left inside the translation col */
+.copy-trans {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* Show on verse hover / active */
+.verse-item:hover .copy-inline-btn,
+.verse-item:focus-within .copy-inline-btn,
+.verse-active .copy-inline-btn {
+  opacity: 0.55;
+}
+.copy-inline-btn:hover {
+  opacity: 1 !important;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* ─── Surah info heading ────────────────────────────────────── */
+.surah-info-heading {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--accent);
+  margin: 0.75rem 0 0.5rem;
+}
+
+/* ─── RTL adjustments ───────────────────────────────────────── */
+[dir='rtl'] .back-link {
+  direction: rtl;
+}
+[dir='rtl'] .chapter-meta {
+  direction: rtl;
+}
+[dir='rtl'] .audio-player {
+  direction: rtl;
+}
+[dir='rtl'] .chapter-nav {
+  flex-direction: row-reverse;
+}
+[dir='rtl'] .setting-label {
+  text-align: right;
+}
+[dir="rtl"] /* -- Reader toolbar (always visible, quranexplorer style) -- */
+.reader-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.toolbar-group + .toolbar-group {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border);
+}
+.toolbar-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.toolbar-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.toolbar-select {
+  min-width: 140px;
+  max-width: 220px;
+}
+.toolbar-view {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+[dir='rtl'] .toolbar-view {
+  margin-left: 0;
+  margin-right: auto;
+}
+.reader-settings {
+  direction: rtl;
+}
+[dir='rtl'] .mini-player-inner {
+  direction: rtl;
+}
+
+/* ─── Surah info panel ───────────────────────────────────────── */
+.surah-info {
+  margin: 0.75rem 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  font-size: max(1rem, 16px, calc(var(--trans-font-size) * 0.9));
+  overflow-wrap: anywhere;
+}
+.surah-info-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: left;
+}
+.surah-info-toggle:hover {
+  background: var(--accent-light);
+}
+.surah-info-icon {
+  font-style: normal;
+  font-size: 1rem;
+}
+.surah-info-chevron {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.surah-info-preview {
+  padding: 0 1rem 0.75rem;
+  font-size: 1em;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+.surah-info-body {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--border);
+}
+.surah-info-heading {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--accent);
+  margin: 0.75rem 0 0.5rem;
+}
+.surah-info-text {
+  font-size: 1em;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre-line;
+}
+.surah-info-source {
+  font-size: 0.9em;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* ─── Mobile menu ⋮ — hidden on desktop, shown on mobile ───────── */
+/* Base: hidden on desktop */
+
+/* ─── Responsive: Tablet (≤ 768px) ─────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --arabic-font-size: 1.55rem;
+  }
+
+  .app-nav {
+    padding: 0.6rem 1rem;
+  }
+  .app-logo {
+    font-size: 1.15rem;
+  }
+
+  .home-page {
+    padding: 0 0.75rem 2rem;
+  }
+  .home-hero {
+    padding: 2rem 0.5rem 1.25rem;
+  }
+  .home-title {
+    font-size: 2rem;
+  }
+
+  .chapter-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .chapter-page {
+    padding: 0 0.75rem 2rem;
+  }
+
+  /* ── Reader bar: on tablet/mobile, collapse right side → show ⋮ ── */ /* ← show menu button */
+}
+
+/* ─── Mobile bottom sheet (settings) ────────────────────────── */
+.mobile-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 290;
+  background: rgba(0, 0, 0, 0.5);
+}
+.mobile-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  background: var(--surface);
+  border-radius: 16px 16px 0 0;
+  padding: 0.5rem 1.25rem 2rem;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  /* needed for absolute close button */
+  position: fixed;
+}
+.mobile-sheet-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--text-muted);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  z-index: 1;
+}
+.mobile-sheet-close:hover {
+  color: var(--text);
+  background: var(--border);
+}
+.mobile-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  margin: 0.4rem auto 0.75rem;
+  flex-shrink: 0;
+}
+.mobile-sheet-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.mobile-sheet-row:last-child {
+  border-bottom: none;
+}
+.mobile-sheet-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.mobile-sheet-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.mobile-sheet-view .mobile-sheet-controls {
+  margin-top: 0.1rem;
+}
+.mobile-sheet-theme .reader-ctrl-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* ─── Responsive: Mobile (≤ 480px) ─────────────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --arabic-font-size: 1.4rem;
+    font-size: 15px;
+  }
+
+  .app-nav {
+    padding: 0.5rem 0.75rem;
+  }
+  .app-logo {
+    font-size: 1rem;
+  }
+
+  .home-hero {
+    padding: 1.5rem 0.5rem 1rem;
+  }
+  .home-title {
+    font-size: 1.7rem;
+  }
+  .home-stats {
+    font-size: 0.8rem;
+  }
+
+  .chapter-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+  .chapter-card {
+    padding: 0.65rem 0.75rem;
+  }
+  .chapter-arabic {
+    font-size: 1rem;
+  }
+  .chapter-transliterated {
+    font-size: 0.82rem;
+  }
+  .chapter-translated {
+    display: none;
+  }
+
+  .chapter-page {
+    padding: 0 0.5rem 2rem;
+  }
+
+  .audio-btn {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1rem;
+  }
+  .audio-seek {
+    min-width: 0;
+  }
+
+  .verse-item {
+    gap: 0.6rem;
+    padding: 1rem 0;
+  }
+  .verse-number {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.7rem;
+  }
+
+  .chapter-nav {
+    gap: 0.5rem;
+  }
+  .chapter-nav-btn {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.7rem;
+  }
+}
+
+/* ─── Responsive: Large desktop (≥ 1280px) ─────────────────── */
+@media (min-width: 1280px) {
+  :root {
+    --arabic-font-size: 2rem;
+  }
+  .chapter-grid {
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  }
+}
+
+/* Preserve structural positions across UI languages. */
+.app {
+  direction: ltr;
+}
+[dir='rtl'] .chapter-nav {
+  flex-direction: row;
+}
+[dir='rtl'] .audio-player,
+[dir='rtl'] .mini-player-inner,
+.reader-settings {
+  direction: ltr;
+}
+[dir='rtl'] .toolbar-view {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* Use surface colors for language controls in the mobile sheet. */
+.mobile-sheet .lang-selector-wrap {
+  background: var(--bg);
+  border-color: var(--border);
+}
+.mobile-sheet .lang-globe-icon,
+.mobile-sheet .nav-lang-select {
+  color: var(--text);
+}
+.mobile-sheet .nav-lang-select {
+  flex: 1;
+  min-width: 0;
+}
+.mobile-sheet .nav-lang-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.surah-info-text h2,
+.surah-info-text h3 {
+  font-size: 1.1em;
+  margin: 1rem 0 0.4rem;
+  color: var(--accent);
+}
+.surah-info-text p {
+  margin: 0.5rem 0;
+}
+.surah-info-text ul,
+.surah-info-text ol {
+  padding-left: 1.5rem;
+}
+
+.copy-feedback {
+  display: inline-block;
+  font: 0.85rem var(--sans);
+  color: var(--text);
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+}
+
+/* Individual reflection is a full-width disclosure, with its verse context left in place. */
+.verse-reflection-details{grid-column:1 / -1;grid-row:2;order:3;min-width:0;width:100%;padding:1rem;background:var(--accent-light);border:1px solid var(--border);border-radius:8px;font-size:var(--trans-font-size);scroll-margin-block:80px;}
+.verse-reflection-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.verse-reflection-heading h3{font-size:1rem;}
+.verse-reflection-details button,.verse-reflection-details select{min-height:44px;}
+.verse-reflection-heading button{min-width:44px;}
+.verse-reflection-details label{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;font-size:1rem;}
+.verse-reflection-context{line-height:1.8;margin-block:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+.verse-reflection-details .verse-details-text{font-size:inherit;line-height:1.9;white-space:pre-wrap;}
+.page-reader .verse-reflection-details{font-size:calc(var(--trans-font-size) * var(--page-scale));}
+
+.verse-reflection-details select{appearance:auto;color:var(--text);background:var(--surface);color-scheme:light;border:1px solid var(--border);border-radius:8px;padding:.5rem 2rem .5rem .75rem;font:inherit;min-width:9rem;max-width:100%;}
+.verse-reflection-details select option{color:var(--text);background:var(--surface);}
+.verse-reflection-details select:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}

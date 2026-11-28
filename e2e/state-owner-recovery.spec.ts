@@ -1,0 +1,17 @@
+import en from '../src/i18n/en.json' with {type:'json'};
+import {test,expect} from '@playwright/test';
+import {mockAyahMedia} from './ayah-media';
+test.beforeEach(async({page})=>{await mockAyahMedia(page);await page.addInitScript(()=>{localStorage.clear();localStorage.setItem('lang','en');localStorage.setItem('reflectionPreferredLang','en');});});
+test('Chapter ownership resets panels, accepts an invalid verse link and keeps Escape working after navigation',async({page},testInfo)=>{
+ await page.goto('/#/chapter/1?verse=3');await expect(page.locator('.verse-item')).toHaveCount(7);await expect(page.locator('.rbar-verse-jump select')).toHaveValue('3');await page.locator('#v1 .verse-reflect').click();await expect(page.locator('#v1 .verse-reflection-details')).toBeVisible();
+ const settings=()=>page.getByRole('button',{name:testInfo.project.name==='mobile'?'Reader settings':'Reciter',exact:true});await settings().click();
+ await page.evaluate(()=>{location.hash='/chapter/112?verse=999';});await expect(page.locator('.verse-item')).toHaveCount(4);await expect(page.locator('.rbar-verse-jump select')).toHaveValue('1');await expect(page.locator('.verse-reflection-details')).toHaveCount(0);await expect(page.locator('.mobile-sheet')).toHaveCount(0);await expect(page.locator('.rbar-panel')).toHaveCount(0);
+ await settings().click();if(testInfo.project.name==='mobile')await expect(page.getByRole('dialog')).toBeVisible();else await expect(page.locator('.rbar-panel')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('.mobile-sheet')).toHaveCount(0);await expect(page.locator('.rbar-panel')).toHaveCount(0);
+ await page.locator('.bp-btn-main').click();await expect(page.locator('audio')).toHaveAttribute('src',/001001\.mp3$/);await expect(page.locator('.bp-btn-main')).toHaveAttribute('aria-label',en.chapter.pause);await expect(page.locator('.bp-btn-main')).toHaveClass(/playing/);
+});
+test('Page ownership clears per-verse tools while preserving translation preferences across page navigation',async({page})=>{
+ await page.goto('/#/page/1');await expect(page.locator('[data-verse]')).toHaveCount(7);await page.getByRole('button',{name:'Translation',exact:true}).click();await expect(page.locator('.mushaf-verses')).toHaveAttribute('lang','fi');await page.locator('[data-verse="1:1"] .mushaf-verse-number').click();await page.locator('.page-verse-actions .verse-reflect').click();await expect(page.locator('.verse-reflection-details')).toBeVisible();
+ await page.evaluate(()=>{location.hash='/page/50';});await expect(page.locator('.mushaf-verses').first()).toHaveAttribute('lang','fi');await expect(page.locator('.page-verse-actions')).toHaveCount(0);await expect(page.locator('.verse-reflection-details')).toHaveCount(0);await expect(page.getByRole('spinbutton',{name:'Go',exact:true})).toHaveValue('50');
+ await page.locator('.page-reader-settings > summary').click();await page.getByRole('combobox',{name:'Translation',exact:true}).selectOption('en');await expect(page.locator('.mushaf-verses').first()).toHaveAttribute('lang','en');await page.keyboard.press('Escape');
+ await page.evaluate(()=>{location.hash='/page/1';});await expect(page.locator('[data-verse]')).toHaveCount(7);await expect(page.locator('.mushaf-verses')).toHaveAttribute('lang','en');await expect(page.getByRole('spinbutton',{name:'Go',exact:true})).toHaveValue('1');await expect(page.locator('.page-verse-actions')).toHaveCount(0);
+});

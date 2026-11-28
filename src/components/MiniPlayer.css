@@ -1,0 +1,211 @@
+/* ─── Bottom player (QE-style, always visible when main player out of view) ── */
+.bottom-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--player-bg);
+  box-shadow: 0 -3px 16px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.2s ease-out;
+}
+
+.bp-progress {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.bp-progress-fill {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  transition: width 0.5s linear;
+}
+
+.bp-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+  height: var(--player-h);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Chapter info */
+.bp-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+}
+.bp-arabic {
+  font-family: var(--arabic);
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  direction: rtl;
+  flex-shrink: 0;
+}
+.bp-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Controls */
+.bp-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Generic btn */
+.bp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.85);
+  transition: all 0.15s;
+  border-radius: 50%;
+  text-decoration: none;
+}
+.bp-btn:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+}
+.bp-btn-sm {
+  width:44px;
+  height:44px;
+  font-size:clamp(16px,1rem,22px);
+}
+.bp-btn-main {
+  width:clamp(44px,2.7rem,52px);
+  height:clamp(44px,2.7rem,52px);
+  background: white;
+  color: var(--accent) !important;
+  border-radius: 50%;
+  font-size:clamp(18px,1.15rem,24px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.bp-btn-main:hover {
+  background: rgba(255, 255, 255, 0.9) !important;
+  transform: scale(1.05);
+}
+.bp-btn-here {
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  background: rgba(255, 255, 255, 0.12);
+}
+.bp-btn-here:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: white;
+}
+.bp-btn-top {
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+.bp-disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Pad bottom so player doesn't cover content */
+
+.bottom-player .bp-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  max-width: none;
+  padding: 0 12px;
+}
+.bottom-player .bp-controls {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 90px 44px 44px 44px 90px;
+  justify-items: center;
+  gap: 2px;
+}
+.bottom-player .bp-controls .bp-btn-main {
+  grid-column: 3;
+  grid-row: 1;
+}
+.bottom-player .bp-controls .bp-btn-here {
+  width: 90px;
+  min-width: max-content;
+  white-space: nowrap;
+  padding: 4px 8px;
+}
+.bottom-player .desktop-reading-mode {
+  justify-self: end;
+  margin-right:104px;
+}
+.bottom-player .bp-info {
+  overflow: hidden;
+}
+.bottom-player .bp-top {
+  position: absolute;
+  right: 12px;
+}
+.chapter-page {
+  padding-bottom: calc(var(--player-h) + 24px);
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (max-width: 768px) {
+  .bottom-player .bp-info {
+    display: none;
+  }
+  .bottom-player .bp-controls {
+    grid-template-columns: repeat(3,52px);
+  }
+  .bottom-player .bp-controls .bp-btn-main {
+    grid-column: 2;
+  }
+  .bottom-player .bp-controls > :first-child,
+  .bottom-player .bp-controls .bp-btn-here {
+    display: none;
+  }
+  .bottom-player .bp-controls > :nth-child(2) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .bottom-player .bp-controls > :nth-child(4) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+  .bottom-player .reading-mode-switch a[aria-current='page'] {
+    display: none;
+  }
+  .bottom-player .reading-mode-switch a {
+    font-size: 0.72rem;
+    padding: 7px;
+  }
+}
+
+/* Keep five touch controls on one bar with Play centered. */
+.bottom-player .bp-volume { right:64px; }
+@media(max-width:768px){
+ .bottom-player .bp-top { left:12px; right:auto; }
+ .bottom-player .bp-volume { right:12px; }
+}

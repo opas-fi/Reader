@@ -1,0 +1,65 @@
+/* Footer transport owns its layout; controls keep a single row at all widths. */
+.reading-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1, 4px);
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.reading-mode-switch a {
+  min-width:44px;
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+.reading-mode-switch a[aria-current='page'] {
+  color: white;
+  background: var(--accent);
+}
+.reading-mode-switch a:hover:not([aria-current]) {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+.reading-mode-switch a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.desktop-reading-mode {
+  flex-shrink: 0;
+}
+.mobile-reading-mode {
+  display: none;
+}
+.bp-inner .reading-mode-switch {
+  margin: 0;
+  padding: 3px;
+  border-color: #ffffff4d;
+  background: #ffffff1a;
+}
+.bp-inner .reading-mode-switch a {
+  padding: 7px 10px;
+  color: white;
+}
+.bp-inner .reading-mode-switch a[aria-current='page'] {
+  background: white;
+  color: var(--accent);
+}
+@media (max-width: 768px) {
+  .desktop-reading-mode {
+    display: none;
+  }
+  .mobile-reading-mode {
+    display: block;
+  }
+}

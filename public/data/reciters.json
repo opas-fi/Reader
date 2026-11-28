@@ -1,0 +1,100 @@
+[
+  {
+    "id": 97,
+    "name": "Yasser Ad Dussary",
+    "style": "Murattal",
+    "slug": "",
+    "cdnBase": ""
+  },
+  {
+    "id": 2,
+    "name": "AbdulBaset AbdulSamad",
+    "style": "Murattal",
+    "slug": "abdul_baset",
+    "cdnBase": "https://download.quranicaudio.com/qdc/abdul_baset/murattal/"
+  },
+  {
+    "id": 3,
+    "name": "Abdur-Rahman as-Sudais",
+    "style": "Murattal",
+    "slug": "abdurrahmaan_as_sudais",
+    "cdnBase": "https://download.quranicaudio.com/qdc/abdurrahmaan_as_sudais/murattal/"
+  },
+  {
+    "id": 4,
+    "name": "Abu Bakr al-Shatri",
+    "style": "Murattal",
+    "slug": "abu_bakr_shatri",
+    "cdnBase": "https://download.quranicaudio.com/qdc/abu_bakr_shatri/murattal/"
+  },
+  {
+    "id": 5,
+    "name": "Hani ar-Rifai",
+    "style": "Murattal",
+    "slug": "hani_ar_rifai",
+    "cdnBase": "https://download.quranicaudio.com/qdc/hani_ar_rifai/murattal/"
+  },
+  {
+    "id": 6,
+    "name": "Mahmoud Khalil Al-Husary",
+    "style": "Murattal",
+    "slug": "khalil_al_husary",
+    "cdnBase": "https://download.quranicaudio.com/qdc/khalil_al_husary/murattal/"
+  },
+  {
+    "id": 10,
+    "name": "Sa'ud ash-Shuraim",
+    "style": "Murattal",
+    "slug": "saud_ash-shuraym",
+    "cdnBase": "https://download.quranicaudio.com/qdc/saud_ash-shuraym/murattal/"
+  },
+  {
+    "id": 161,
+    "name": "Khalifah Al Tunaiji",
+    "style": "Murattal",
+    "slug": "khalifah_taniji",
+    "cdnBase": "https://download.quranicaudio.com/qdc/khalifah_taniji/murattal/"
+  },
+  {
+    "id": 1,
+    "name": "AbdulBaset AbdulSamad",
+    "style": "Mujawwad",
+    "slug": "",
+    "cdnBase": ""
+  },
+  {
+    "id": 7,
+    "name": "Mishari Rashid al-`Afasy",
+    "style": "Murattal",
+    "slug": "mishari_al_afasy",
+    "cdnBase": "https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/"
+  },
+  {
+    "id": 9,
+    "name": "Mohamed Siddiq al-Minshawi",
+    "style": "Murattal",
+    "slug": "siddiq_minshawi",
+    "cdnBase": "https://download.quranicaudio.com/qdc/siddiq_minshawi/murattal/"
+  },
+  {
+    "id": 12,
+    "name": "Mahmoud Khalil Al-Husary",
+    "style": "Muallim",
+    "slug": "",
+    "cdnBase": ""
+  },
+  {
+    "id": 168,
+    "name": "Mohamed Siddiq al-Minshawi",
+    "style": "Kids repeat",
+    "slug": "",
+    "cdnBase": ""
+  },
+  {
+    "id": 173,
+    "name": "Mishari Rashid al-`Afasy",
+    "style": "Murattal",
+    "slug": "",
+    "cdnBase": ""
+  }
+]
