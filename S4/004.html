@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Nisāʾ — English and Arabic</title>
+<style>
+  body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); font: 1rem system-ui, sans-serif; }
+  header { padding: .65rem 1rem; border-bottom: 1px solid #aaa; }
+  label { display: block; margin-bottom: .35rem; }
+  select { max-width: 100%; font: inherit; }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #aaa; }
+  section { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: white; }
+  h2 { margin: 0; padding: .35rem .75rem; font-size: 1rem; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 640px) {
+    main { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <label for="passage">Jump to a passage in both panes · English coverage 1–424</label>
+  <select id="passage">
+    <option value="1">1–5 · Introduction and commentary on 4:1</option>
+<option value="6">6 · 4:2 — Orphans’ property</option>
+<option value="7">7–10 · 4:3 — Fair dealing and justice in marriage</option>
+<option value="11">11–17 · Lesson 1 — Questions and answers</option>
+<option value="18">18–26 · 4:4–5 — Marriage gifts and safeguarding wealth</option>
+<option value="27">27–30 · 4:6 — Orphans’ property</option>
+<option value="31">31–34 · 4:7–10 — Inheritance and the rights of orphans</option>
+<option value="35">35–48 · Lesson 2 — Questions</option>
+<option value="49">49–57 · 4:11 — Children and parents</option>
+<option value="58">58–64 · 4:12–14 — Spouses, collateral heirs, and Allah’s limits</option>
+<option value="65">65–73 · Lesson 3 — Questions and answers</option>
+<option value="74">74–78 · 4:15–18 — Testimony, changes in rulings, and repentance</option>
+<option value="79">79–83 · 4:19–21 — Kind treatment and the marriage gift</option>
+<option value="84">84–95 · Lesson 4 — Questions and answers</option>
+<option value="96">96–99 · 4:22 and the introduction to 4:23</option>
+<option value="100">100–102 · 4:23 — Nursing, blood relationships, and marriage ties</option>
+<option value="103">103–109 · Lesson 5 — Questions and answers</option>
+<option value="110">110–115 · 4:24 — Marriage contracts and prohibitions, part 1</option>
+<option value="116">116–124 · 4:24 — Continued commentary and lesson 6 Q&amp;A</option>
+<option value="125">125–130 · 4:26–27 — Allah’s will, guidance, and mercy</option>
+<option value="131">131–133 · 4:25 — Commentary</option>
+<option value="134">134–138 · 4:28–29 — Ease and lawful dealings</option>
+<option value="139">139–144 · 4:31–32 and transition to 4:33</option>
+<option value="145">145–154 · 4:33–34 — Alliances and marital responsibilities</option>
+<option value="155">155–164 · Lesson 8 — Questions and answers</option>
+<option value="165">165–166 · 4:35 — Reconciliation between spouses</option>
+<option value="167">167–177 · 4:36 — Commentary</option>
+<option value="178">178–179 · 4:37–40 — Miserliness and spending</option>
+<option value="180">180 · 4:41–42 — Testimony</option>
+<option value="181">181–184 · Lesson 9 — Questions and answers</option>
+<option value="185">185–192 · 4:43 — Opening of lesson 10</option>
+<option value="193">193–194 · 4:44–45 — Misguidance and guardianship</option>
+<option value="195">195–196 · 4:46 — Distorting words</option>
+<option value="197">197 · 4:47 — Belief in the Qur’an</option>
+<option value="198">198–203 · Lesson 10 — Questions and answers</option>
+<option value="204">204–211 · Lesson 11 — Opening commentary</option>
+<option value="212">212–219 · Lesson 11 — Questions and answers</option>
+<option value="220">220–236 · Lesson 12 — Opening commentary</option>
+<option value="237">237–243 · Lesson 12 — Questions and answers</option>
+<option value="244">244–257 · Lesson 13 — Opening commentary</option>
+<option value="258">258–269 · Lesson 13 — Questions and answers</option>
+<option value="270">270–285 · Lesson 14 — Opening commentary</option>
+<option value="286">286–293 · Lesson 14 — Questions and answers</option>
+<option value="294">294–306 · Lesson 15 — Opening commentary</option>
+<option value="307">307–315 · Lesson 15 — Questions and answers</option>
+<option value="316">316–327 · Lesson 16 — Opening commentary</option>
+<option value="328">328–338 · Lesson 16 — Questions and answers</option>
+<option value="339">339–350 · Lesson 17 — Opening commentary</option>
+<option value="351">351–359 · Lesson 17 — Questions and answers</option>
+<option value="360">360–372 · Lesson 18 — Opening commentary</option>
+<option value="373">373–395 · Lesson 19 — Opening commentary</option>
+<option value="396">396–397 · Lesson 19 — Questions and answers</option>
+<option value="398">398–417 · Lesson 20 — Opening commentary</option>
+<option value="418">418–424 · Lesson 21 — Opening commentary</option>
+  </select>
+</header>
+<main>
+  <section>
+    <h2>English</h2>
+    <iframe id="english" title="English translation" src="004-an-nisa.en.html#source-1"></iframe>
+  </section>
+  <section lang="ar" dir="rtl">
+    <h2>العربية</h2>
+    <iframe id="arabic" title="التفسير العربي" src="004-an-nisa.ar.html#page-1"></iframe>
+  </section>
+</main>
+<script>
+  const passage = document.getElementById('passage');
+  const english = document.getElementById('english');
+  const arabic = document.getElementById('arabic');
+  passage.addEventListener('change', () => {
+    english.src = '004-an-nisa.en.html#source-' + passage.value;
+    arabic.src = '../004-an-nisa.ar.html#page-' + passage.value;
+  });
+</script>
+</body>
+</html>
