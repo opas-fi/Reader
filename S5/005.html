@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Māʾidah — English and Arabic</title>
+<style>
+  body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); font: 1rem system-ui, sans-serif; }
+  header { padding: .65rem 1rem; border-bottom: 1px solid #aaa; }
+  label { display: block; margin-bottom: .35rem; }
+  select { max-width: 100%; font: inherit; }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #aaa; }
+  section { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: white; }
+  section[hidden] { display: none; }
+  main.single-pane { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  h2 { margin: 0; padding: .35rem .75rem; font-size: 1rem; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 640px) {
+    main { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <label for="passage">Jump to a passage in both panes · English coverage 1–256</label>
+  <select id="passage">
+<option value="1">1 · Tafsir of the Qur’an for Muslims at Large — Sūrat al-Māʾidah</option>
+<option value="2">6 · Commands to fulfil covenants</option>
+<option value="3">8 · What is meant by grazing livestock</option>
+<option value="4">12 · Al-Māʾidah 5:2</option>
+<option value="5">23 · An explanation of some forbidden foods</option>
+<option value="6">31 · Al-Māʾidah — verse 4</option>
+<option value="7">34 · Al-Māʾidah — verse 5</option>
+<option value="8">38 · Al-Māʾidah — verse 6</option>
+<option value="9">49 · Al-Māʾidah — verse 7</option>
+<option value="10">50 · Al-Māʾidah — verses 8–10</option>
+<option value="11">51 · Al-Māʾidah — verse 11</option>
+<option value="12">54 · Al-Māʾidah — verse 12</option>
+<option value="13">56 · Al-Māʾidah — verse 13</option>
+<option value="14">57 · Al-Māʾidah — verse 14</option>
+<option value="15">60 · Al-Māʾidah — verses 15–16</option>
+<option value="16">62 · Al-Māʾidah — verse 17</option>
+<option value="17">65 · Al-Māʾidah — verse 18</option>
+<option value="18">66 · Al-Māʾidah — verse 19</option>
+<option value="19">67 · Al-Māʾidah — verse 20</option>
+<option value="20">69 · Al-Māʾidah — verses 21–23</option>
+<option value="21">72 · Al-Māʾidah — verses 24–26</option>
+<option value="22">77 · Al-Māʾidah — verses 27–32</option>
+<option value="23">89 · Al-Māʾidah — verses 33–34</option>
+<option value="24">93 · Al-Māʾidah — verse 35</option>
+<option value="25">94 · Al-Māʾidah — verses 36–37</option>
+<option value="26">96 · Al-Māʾidah — verse 38</option>
+<option value="27">99 · Al-Māʾidah — verses 39–40</option>
+<option value="28">100 · Al-Māʾidah — verse 41</option>
+<option value="29">104 · Al-Māʾidah — verses 42–43</option>
+<option value="30">106 · Al-Māʾidah — verse 44</option>
+<option value="31">110 · Some commands to judge by what Allah, Mighty and Majestic, revealed</option>
+<option value="32">111 · Al-Māʾidah — verse 45</option>
+<option value="33">115 · Al-Māʾidah — verses 46–47</option>
+<option value="34">117 · Al-Māʾidah — verses 48–49</option>
+<option value="35">123 · Al-Māʾidah — verse 50</option>
+<option value="36">124 · Al-Māʾidah — verse 51</option>
+<option value="37">126 · Al-Māʾidah — verse 52</option>
+<option value="38">127 · Al-Māʾidah — verse 53</option>
+<option value="39">128 · Al-Māʾidah — verse 54</option>
+<option value="40">130 · Al-Māʾidah — verse 55</option>
+<option value="41">131 · Al-Māʾidah — verse 56</option>
+<option value="42">132 · Al-Māʾidah — verse 57</option>
+<option value="43">133 · Al-Māʾidah — verse 58</option>
+<option value="44">133 · Al-Māʾidah — verse 59</option>
+<option value="45">134 · Al-Māʾidah — verse 60</option>
+<option value="46">136 · Al-Māʾidah — verse 61</option>
+<option value="47">136 · Al-Māʾidah — verse 62</option>
+<option value="48">137 · Al-Māʾidah — verse 63</option>
+<option value="49">138 · Al-Māʾidah — verse 64</option>
+<option value="50">142 · Al-Māʾidah — verses 65–66</option>
+<option value="51">144 · Al-Māʾidah — verse 67</option>
+<option value="52">147 · Al-Māʾidah — verse 68</option>
+<option value="53">148 · Al-Māʾidah — verses 69–71</option>
+<option value="54">150 · Al-Māʾidah — verse 72</option>
+<option value="55">152 · Al-Māʾidah — verse 73</option>
+<option value="56">153 · Al-Māʾidah — verses 74–75</option>
+<option value="57">155 · Al-Māʾidah — verses 76–77</option>
+<option value="58">156 · Al-Māʾidah — verses 78–79</option>
+<option value="59">159 · Some of the wisdoms and purposes of commanding right and forbidding wrong</option>
+<option value="60">160 · Al-Māʾidah — verses 80–81</option>
+<option value="61">161 · Al-Māʾidah — verse 82</option>
+<option value="62">163 · Al-Māʾidah — verses 83–84</option>
+<option value="63">168 · Al-Māʾidah — verses 85–86</option>
+<option value="64">169 · Weeping when the Qur’an is recited is prescribed</option>
+<option value="65">169 · Al-Māʾidah — verses 87–88</option>
+<option value="66">172 · Al-Māʾidah — verse 89</option>
+<option value="67">185 · Al-Māʾidah — verse 90</option>
+<option value="68">189 · A selection of reports concerning the prohibition of intoxicants</option>
+<option value="69">195 · An issue concerning the impurity of intoxicants</option>
+<option value="70">196 · The prescribed punishment for drinking intoxicants</option>
+<option value="71">200 · Al-Māʾidah — verses 91–92</option>
+<option value="72">201 · Al-Māʾidah — verse 93</option>
+<option value="73">203 · Al-Māʾidah — verse 94</option>
+<option value="74">206 · Al-Māʾidah — verse 95</option>
+<option value="75">208 · Al-Māʾidah — verse 96</option>
+<option value="76">211 · Al-Māʾidah — verse 97</option>
+<option value="77">214 · Al-Māʾidah — verses 98–99</option>
+<option value="78">216 · Al-Māʾidah — verse 100</option>
+<option value="79">216 · Al-Māʾidah — verse 101</option>
+<option value="80">221 · Al-Māʾidah — verse 102</option>
+<option value="81">222 · Al-Māʾidah — verse 103</option>
+<option value="82">227 · Al-Māʾidah — verse 104</option>
+<option value="83">227 · Al-Māʾidah — verse 105</option>
+<option value="84">230 · Al-Māʾidah — verses 106–108</option>
+<option value="85">235 · Al-Māʾidah — verse 109</option>
+<option value="86">237 · Al-Māʾidah — verse 110</option>
+<option value="87">240 · Al-Māʾidah — verse 111</option>
+<option value="88">242 · Al-Māʾidah — verses 112–115</option>
+<option value="89">245 · Al-Māʾidah — verse 116</option>
+<option value="90">247 · Al-Māʾidah — verses 117–118</option>
+<option value="91">250 · Al-Māʾidah — verses 119–120</option>
+<option value="92">251 · Closing note and contents</option>
+</select>
+  <label for="view">Show</label>
+  <select id="view">
+    <option value="both">Arabic and English</option>
+    <option value="english">English only</option>
+    <option value="arabic">Arabic only</option>
+  </select>
+</header>
+<main>
+  <section>
+    <h2>English</h2>
+    <iframe id="english" title="English translation" src="005-al-maidah.en.html#section-1"></iframe>
+  </section>
+  <section lang="ar" dir="rtl">
+    <h2>العربية</h2>
+    <iframe id="arabic" title="التفسير العربي" src="005-al-maidah.ar.html#section-1"></iframe>
+  </section>
+</main>
+<script>
+  const passage = document.getElementById('passage');
+  const english = document.getElementById('english');
+  const arabic = document.getElementById('arabic');
+  passage.addEventListener('change', () => {
+    english.src = '005-al-maidah.en.html#section-' + passage.value;
+    arabic.src = '005-al-maidah.ar.html#section-' + passage.value;
+  });
+  const view = document.getElementById('view');
+  function updateView() {
+    english.closest('section').hidden = view.value === 'arabic';
+    arabic.closest('section').hidden = view.value === 'english';
+    document.querySelector('main').classList.toggle('single-pane', view.value !== 'both');
+  }
+  view.addEventListener('change', updateView);
+  updateView();
+</script>
+</body>
+</html>

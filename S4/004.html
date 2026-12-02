@@ -11,6 +11,8 @@
   select { max-width: 100%; font: inherit; }
   main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #aaa; }
   section { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: white; }
+  section[hidden] { display: none; }
+  main.single-pane { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
   h2 { margin: 0; padding: .35rem .75rem; font-size: 1rem; }
   iframe { display: block; width: 100%; height: 100%; border: 0; }
   @media (max-width: 640px) {
@@ -20,7 +22,7 @@
 </head>
 <body>
 <header>
-  <label for="passage">Jump to a passage in both panes · English coverage 1–424</label>
+  <label for="passage">Jump to a passage in both panes · English coverage 1–490</label>
   <select id="passage">
     <option value="1">1–5 · Introduction and commentary on 4:1</option>
 <option value="6">6 · 4:2 — Orphans’ property</option>
@@ -75,7 +77,16 @@
 <option value="373">373–395 · Lesson 19 — Opening commentary</option>
 <option value="396">396–397 · Lesson 19 — Questions and answers</option>
 <option value="398">398–417 · Lesson 20 — Opening commentary</option>
-<option value="418">418–424 · Lesson 21 — Opening commentary</option>
+<option value="418">418–436 · Lesson 21 — Opening commentary</option>
+<option value="437">437–457 · Lesson 22 — Opening commentary</option>
+<option value="458">458–475 · Lesson 23 — Opening commentary</option>
+<option value="476">476–490 · Lesson 23 — Questions and answers</option>
+  </select>
+  <label for="view">Show</label>
+  <select id="view">
+    <option value="both">Arabic and English</option>
+    <option value="english">English only</option>
+    <option value="arabic">Arabic only</option>
   </select>
 </header>
 <main>
@@ -94,8 +105,16 @@
   const arabic = document.getElementById('arabic');
   passage.addEventListener('change', () => {
     english.src = '004-an-nisa.en.html#source-' + passage.value;
-    arabic.src = '../004-an-nisa.ar.html#page-' + passage.value;
+    arabic.src = '004-an-nisa.ar.html#page-' + passage.value;
   });
+  const view = document.getElementById('view');
+  function updateView() {
+    english.closest('section').hidden = view.value === 'arabic';
+    arabic.closest('section').hidden = view.value === 'english';
+    document.querySelector('main').classList.toggle('single-pane', view.value !== 'both');
+  }
+  view.addEventListener('change', updateView);
+  updateView();
 </script>
 </body>
 </html>
